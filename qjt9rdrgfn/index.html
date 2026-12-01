@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1796124432"><script>(function(){var B="1796124432";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1796124685"><script>(function(){var B="1796124685";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -4744,6 +4744,45 @@ var IDIOMS = [ /* [成語, 句子, 意思相近的分組]：同一題不會同�
   ['狼吞虎嚥', '他餓壞了，（　）地把便當吃光光。', 'E'],
   ['異口同聲', '同學們（　）地說：「老師早！」', 'R']
 ];
+/* 句型類別：看例句寫出是哪一種句（例句為原創；【】是連結詞） */
+var SENT_K = [
+  ['並列', '弟弟【一邊】哼著歌，【一邊】幫小狗洗澡。'],
+  ['並列', '花園裡的花【有的】紅、【有的】黃，【有的】還帶點紫色。'],
+  ['並列', '新買的西瓜【又】大【又】甜，全家都搶著吃。'],
+  ['並列', '奶奶【一面】摘菜，【一面】跟我說小時候的故事。'],
+  ['並列', '這間書店【既】安靜【又】明亮，很適合看書。'],
+  ['承接', '小狗【一】看到主人回家，【就】開心地搖尾巴。'],
+  ['承接', '我們【先】把桌面擦乾淨，【再】把作品擺上去。'],
+  ['承接', '做蛋糕時，【首先】要打蛋，【接著】加麵粉，【最後】放進烤箱。'],
+  ['承接', '雷聲【一】響，路上的行人【就】紛紛找地方躲雨。'],
+  ['承接', '哥哥【先】寫完作業，【然後】才去打球。'],
+  ['因果', '【因為】昨晚熬夜，【所以】小凱上課一直打瞌睡。'],
+  ['因果', '【由於】大家分工合作，【因此】教室很快就打掃好了。'],
+  ['因果', '這片草地【之所以】這麼綠，【是因為】園丁每天細心照顧。'],
+  ['因果', '【因為】連續下了好幾天雨，【所以】河水變得混濁。'],
+  ['轉折', '【雖然】題目很難，【但是】小宇還是努力寫完了。'],
+  ['轉折', '外面【雖然】下著大雨，表演【可是】照常舉行。'],
+  ['轉折', '【儘管】腳有點痠，妹妹【還是】堅持爬到山頂。'],
+  ['轉折', '這件外套【雖然】有點舊，【卻】是爺爺最喜歡的。'],
+  ['遞進', '阿姨【不但】會做麵包，【而且】做得又香又軟。'],
+  ['遞進', '多運動【不僅】讓身體強壯，【還】能讓心情變好。'],
+  ['遞進', '小芸【不只】自己認真練習，【也】常常教同學怎麼跳。'],
+  ['遞進', '這座公園【不但】有大草地，【而且】還有一座小湖。'],
+  ['假設', '【如果】明天放晴，我們【就】去河邊騎腳踏車。'],
+  ['假設', '【要是】你忘了帶傘，【就】跟我一起撐吧！'],
+  ['假設', '【假如】我會飛，我【就】要飛到雲上去看看。'],
+  ['假設', '【如果】把垃圾亂丟，海洋【就】會越來越髒。'],
+  ['條件', '【只要】每天練習十分鐘，你的字【就】會越寫越漂亮。'],
+  ['條件', '【只有】把功課寫完，弟弟【才】可以看卡通。'],
+  ['條件', '【無論】颳風還是下雨，郵差叔叔【都】會把信送到。'],
+  ['條件', '【只要】大家一起努力，比賽【就】有機會贏。'],
+  ['條件', '【不管】遇到什麼困難，媽媽【都】會陪著我。'],
+  ['選擇', '小狗一直叫，【不是】因為肚子餓，【而是】想出去散步。'],
+  ['選擇', '這個週末，我們要去動物園，【還是】去科學館？'],
+  ['選擇', '他【寧可】多走一段路，【也不】闖紅燈。'],
+  ['選擇', '【與其】在家發呆，【不如】出去曬曬太陽。'],
+  ['選擇', '桌上的蛋糕【不是】買的，【而是】姊姊親手做的。']
+];
 /* 句型：segs 裡 1 表示連結詞 */
 var SENT = [
   { pat: '有的…有的…', kind: '並列複句', segs: [['公園裡，', 0], ['有的', 1], ['小朋友在盪鞦韆，', 0], ['有的', 1], ['小朋友在玩沙。', 0]] },
@@ -5122,6 +5161,18 @@ var GEN = {
   sentence: function (subj, uf) {
     if (!okU(uf, UX)) return null;
     var s = rnd(SENT), r = Math.random(), plain = s.segs.map(function (x) { return x[0]; }).join('');
+    /* 新考法：看例句，寫出（或選出）句型類別 */
+    if (r < 0.4) {
+      var e = rnd(SENT_K), kd = e[0], sk = e[1].replace(/[【】]/g, ''), cw = (e[1].match(/【[^】]+】/g) || []).map(function (x) { return x.slice(1, -1); }).join('…') + '…';
+      var exK = kd + '句：連結詞是「' + cw + '」。', kinds = ['並列', '承接', '因果', '轉折', '遞進', '假設', '條件', '選擇'];
+      if (r < 0.22) return { t: 'fill', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '請看例句，寫出這是哪一種句型類別？\n' + e[1] + '\n答：（　　）句', alt: [kd + '句', kd + '複句'],
+        answer: kd, explain: '這是' + exK, pts: 1, key: 'sk' + sk };
+      if (r < 0.32) return mkChoice({ subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '下面這個句子是哪一種句型？\n' + sk, options: [kd + '句'].concat(shuffle(kinds.filter(function (k) { return k !== kd; })).slice(0, 2).map(function (k) { return k + '句'; })), answer: kd + '句', explain: '這是' + exK, key: 'sk' + sk });
+      var others = shuffle(SENT_K.filter(function (z) { return z[0] !== kd; })), picks = [], seenK = {};
+      others.forEach(function (z) { if (picks.length < 2 && !seenK[z[0]]) { seenK[z[0]] = 1; picks.push(z[1].replace(/[【】]/g, '')); } });
+      return mkChoice({ subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '下面哪一個句子是「' + kd + '句」？', options: [sk].concat(picks), answer: sk, explain: '「' + sk + '」是' + exK, key: 'sk' + sk });
+    }
+    r = Math.random();
     if (r < 0.5) {
       /* 簡答：看完整的句子，寫出連結詞（寫「一、就」「一就」「一…就…」都算對） */
       var wd = s.pat.split('…').filter(function (x) { return x; }), uq = wd.filter(function (x, k) { return wd.indexOf(x) === k; });
