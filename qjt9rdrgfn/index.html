@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1796124685"><script>(function(){var B="1796124685";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1796125941"><script>(function(){var B="1796125941";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -1989,6 +1989,7 @@ var EXAM = {
 function B(subj, unit, q, options, answer, explain) { return { subj: subj, unit: unit, type: 'choice', q: q, options: options, answer: answer, explain: explain }; }
 function TF(subj, unit, q, answer, explain) { return B(subj, unit, '對或錯？' + q, ['對', '錯'], answer, explain); }
 function FL(subj, unit, q, answer, explain, alt) { return { subj: subj, unit: unit, type: 'fill', q: q, answer: answer, alt: alt || [], explain: explain }; }
+function RQ(q) { q.retired = true; return q; } /* 停用（保留不刪除） */
 function PP(subj, unit, list) { return list.map(function (p) { return { subj: subj, unit: unit, a: p[0], b: p[1] }; }); }
 var E = U_E, N = U_N, H = U_H, M1 = '學習地圖一', M2 = '學習地圖二';
 var BANK = [
@@ -3843,7 +3844,8 @@ var CHW3 = [
   B('chi', "第十課 狐狸的故事", "下面哪一組字有押韻？", ["花、瓜", "山、水", "跑、跳"], "花、瓜", "花ㄏㄨㄚ和瓜ㄍㄨㄚ韻母一樣。"),
   B('chi', "第十課 狐狸的故事", "狐狸吃不到葡萄，就說：「酸葡萄，沒什麼了不起！」這句話是什麼意思？", ["葡萄真的很酸", "得不到就說它不好，安慰自己", "他吃飽了"], "得不到就說它不好，安慰自己", "這就是「吃不到葡萄說葡萄酸」。"),
   B('chi', "第十課 狐狸的故事", "狐狸一直誇烏鴉歌聲好聽，其實是想：", ["和烏鴉做朋友", "騙烏鴉張嘴，搶走牠嘴裡的肉", "請烏鴉唱歌"], "騙烏鴉張嘴，搶走牠嘴裡的肉", "說好聽的話騙人，就是甜言蜜語。"),
-  B('chi', "第十課 狐狸的故事", "說好聽的話來騙人，可以用哪一個成語？", ["甜言蜜語", "手忙腳亂", "一馬當先"], "甜言蜜語", "甜言蜜語就是說好聽的話討好或騙人。"),
+  /* 停用：甜言蜜語不是第十課教的成語 */
+  RQ(B('chi', "第十課 狐狸的故事", "說好聽的話來騙人，可以用哪一個成語？", ["甜言蜜語", "手忙腳亂", "一馬當先"], "甜言蜜語", "甜言蜜語就是說好聽的話討好或騙人。")),
   B('chi', "第十課 狐狸的故事", "「狐狸笑得（　）的說：『烏鴉先生，您唱歌一定很好聽！』」括號最適合填：", ["眉開眼笑", "愁眉苦臉", "垂頭喪氣"], "眉開眼笑", "狐狸假裝開心的稱讚，是眉開眼笑。"),
   B('chi', "第十課 狐狸的故事", "烏鴉發現肉被騙走了，最可能是什麼表情？", ["怒氣沖沖", "笑容滿面", "眉開眼笑"], "怒氣沖沖", "被騙了會很生氣。"),
   B('chi', "第十課 狐狸的故事", "考試考不好，弟弟（　）的走回家。", ["高舉雙手", "垂頭喪氣", "眉開眼笑"], "垂頭喪氣", "低著頭、沒精神，是垂頭喪氣。"),
@@ -4063,7 +4065,26 @@ var CHT10 = [
   B('chi', "第十課 狐狸的故事", "「狐狸高舉著雙手，眉開眼笑的說」，這句加了狐狸的什麼？", ["動作和表情", "天氣", "地點"], "動作和表情", "高舉雙手是動作，眉開眼笑是表情。"),
   B('chi', "第十課 狐狸的故事", "下面哪一個是描寫「表情」的？", ["跪在地上說", "眉開眼笑的說", "手舞足蹈的說"], "眉開眼笑的說", "眉開眼笑是臉上的表情；跪、手舞足蹈是動作。"),
   B('chi', "第十課 狐狸的故事", "狐狸大哥說「酸葡萄！沒有什麼了不起！」時，最可能是什麼心情？", ["失望又不甘心", "非常開心", "很害怕"], "失望又不甘心", "吃不到葡萄，只好嘴硬安慰自己。"),
-  TF('chi', "第十課 狐狸的故事", "說話時加上人物的動作和表情，可以讓句子更生動。", "對", "課本教我們加上動作或表情來描寫。")
+  TF('chi', "第十課 狐狸的故事", "說話時加上人物的動作和表情，可以讓句子更生動。", "對", "課本教我們加上動作或表情來描寫。"),
+  /* 生字延伸成語：狐假虎威、難兄難弟、前功盡棄、心驚肉跳、千方百計、理直氣壯（原創題） */
+  B('chi', "第十課 狐狸的故事", "「狐假虎威」的意思是？", ["靠著有權勢的人的威風來嚇唬別人", "狐狸和老虎是好朋友", "像老虎一樣勇敢"], "靠著有權勢的人的威風來嚇唬別人", "比喻憑靠有權勢的人的威勢來恐嚇別人。"),
+  B('chi', "第十課 狐狸的故事", "「難兄難弟」是在形容什麼樣的朋友？", ["一起遇到困難、處境相同的朋友", "很難相處的兄弟", "常常吵架的朋友"], "一起遇到困難、處境相同的朋友", "難兄難弟：一起處在困境、共同患難的人。"),
+  B('chi', "第十課 狐狸的故事", "「前功盡棄」的意思是？", ["以前辛苦得到的成果全部白費", "把功課全部寫完", "前面的人先走"], "以前辛苦得到的成果全部白費", "前功盡棄：以前的努力全部廢棄。"),
+  B('chi', "第十課 狐狸的故事", "「心驚肉跳」是在形容什麼樣的感覺？", ["非常害怕、心神不寧", "非常開心", "肚子很餓"], "非常害怕、心神不寧", "心驚肉跳：形容恐懼不安。"),
+  B('chi', "第十課 狐狸的故事", "「千方百計」的意思是？", ["想盡一切辦法", "有一千個地方", "算了一百次"], "想盡一切辦法", "千方百計：費盡心機，想盡一切辦法。"),
+  B('chi', "第十課 狐狸的故事", "「理直氣壯」的意思是？", ["理由正大充分，說話很有氣勢", "整理東西很快", "身體很強壯"], "理由正大充分，說話很有氣勢", "理直氣壯：理由正大充分，氣勢就壯而無所畏懼。"),
+  B('chi', "第十課 狐狸的故事", "哪一個成語用到了本課的生字「棄」？", ["前功盡棄", "千方百計", "心驚肉跳"], "前功盡棄", "前功盡「棄」。"),
+  B('chi', "第十課 狐狸的故事", "哪一個成語用到了本課的生字「計」？", ["千方百計", "難兄難弟", "狐假虎威"], "千方百計", "千方百「計」。"),
+  B('chi', "第十課 狐狸的故事", "哪一個成語用到了本課的生字「壯」？", ["理直氣壯", "前功盡棄", "心驚肉跳"], "理直氣壯", "理直氣「壯」。"),
+  B('chi', "第十課 狐狸的故事", "「心驚（　）跳」括號要填哪一個字？", ["肉", "月", "內"], "肉", "心驚肉跳的「肉」。"),
+  B('chi', "第十課 狐狸的故事", "「難（　）難弟」括號要填哪一個字？", ["兄", "兇", "兒"], "兄", "難兄難弟的「兄」。"),
+  B('chi', "第十課 狐狸的故事", "「（　）假虎威」括號要填哪一個字？", ["狐", "孤", "弧"], "狐", "狐狸的「狐」，犬字旁。"),
+  TF('chi', "第十課 狐狸的故事", "「前功盡棄」是說以前的努力都白費了。", "對", "前功盡棄就是以前的成果全部廢棄。"),
+  TF('chi', "第十課 狐狸的故事", "「心驚肉跳」是形容非常開心、興奮。", "錯", "心驚肉跳是形容害怕、心神不寧。"),
+  TF('chi', "第十課 狐狸的故事", "沒做錯事所以說話很有自信，可以用「理直氣壯」形容。", "對", "理由正大充分，說話就有氣勢。"),
+  TF('chi', "第十課 狐狸的故事", "「狐假虎威」是稱讚一個人很勇敢。", "錯", "狐假虎威是說靠別人的威勢嚇人，是不好的行為。"),
+  B('chi', "第十課 狐狸的故事", "姊姊想了很多辦法，終於讓哭鬧的弟弟安靜下來。可以用哪一個成語？", ["千方百計", "前功盡棄", "狐假虎威"], "千方百計", "想盡辦法就是千方百計。"),
+  B('chi', "第十課 狐狸的故事", "積木城堡只差屋頂就完成，卻被風扇吹倒了，這是：", ["前功盡棄", "理直氣壯", "難兄難弟"], "前功盡棄", "辛苦的成果全部白費了。")
 ];
 CHT10.forEach(function (q, i) { q.id = 'cht10-' + i; });
 /* 國語課本 學習地圖三（康軒）：閱讀有方法（找句型、看標點符號）、寫景有方法（移動描寫、定點描寫）、閱讀瞭望臺，原創出題 */
@@ -4692,6 +4713,33 @@ var FLOWERS = [ /* 生字花：以第一～七課生字的部件為中心，用�
   { center: '求', p: [['球', 'ㄑㄧㄡˊ', '打球'], ['救', 'ㄐㄧㄡˋ', '救火'], ['求', 'ㄑㄧㄡˊ', '請求']] }
 ];
 /* 同音／形近字：[句子, 正確字, 錯誤字, 注音] */
+/* 依單元出題：選到有資料的單元時，字音字型、成語應用改出那一課課本教的字和成語 */
+function uPick(map, uf) { var l = [], un = ''; (uf || []).forEach(function (u) { if (map[u]) { l = l.concat(map[u]); un = un || u; } }); return { list: l, unit: un }; }
+var ZYH_U = { "第十課 狐狸的故事": [
+  ['樹叢裡跑出一隻小（　）狸。', '狐', '孤', 'ㄏㄨˊ'], ['他一個人坐在角落，看起來很（　）單。', '孤', '狐', 'ㄍㄨ'], ['搬到新家後，小貓好像有點（　）獨。', '孤', '狐', 'ㄍㄨ'],
+  ['小貓用爪子（　）住毛線球。', '抓', '狐', 'ㄓㄨㄚ'], ['背好癢，請你幫我（　）癢。', '抓', '孤', 'ㄓㄨㄚ'],
+  ['這是我們兩個人的小祕（　），不能說出去。', '密', '蜜', 'ㄇㄧˋ'], ['這件事請你一定要保（　）。', '密', '蜜', 'ㄇㄧˋ'],
+  ['蜜蜂辛苦採花，才做出香甜的蜂（　）。', '蜜', '密', 'ㄇㄧˋ'], ['看到妹妹甜（　）的笑容，我也好開心。', '蜜', '密', 'ㄇㄧˋ'],
+  ['樹上的烏（　）呱呱叫個不停。', '鴉', '鴨', 'ㄧㄚ'], ['老師一走進來，教室裡馬上（　）雀無聲。', '鴉', '鴨', 'ㄧㄚ'],
+  ['池塘裡有一群小（　）子在游泳。', '鴨', '鴉', 'ㄧㄚ'], ['兩個人說的話對不上，真是雞同（　）講。', '鴨', '鴉', 'ㄧㄚ'],
+  ['他想出一個妙（　），順利找回了小狗。', '計', '針', 'ㄐㄧˋ'], ['這題數學要仔細（　）算。', '計', '針', 'ㄐㄧˋ'],
+  ['奶奶拿著（　）線，幫我縫好鈕扣。', '針', '計', 'ㄓㄣ'], ['媽媽的衣服上別著一個漂亮的別（　）。', '針', '計', 'ㄓㄣ'],
+  ['哥哥每天運動，身體越來越強（　）。', '壯', '狀', 'ㄓㄨㄤˋ'], ['爺爺雖然年紀大了，看起來還是年輕力（　）。', '壯', '狀', 'ㄓㄨㄤˋ'],
+  ['這片雲的形（　）好像一隻兔子。', '狀', '壯', 'ㄓㄨㄤˋ'], ['比賽前，每位選手的（　）態都很好。', '狀', '壯', 'ㄓㄨㄤˋ'],
+  ['下過雨後，小狗玩得滿身都是（　）巴。', '泥', '呢', 'ㄋㄧˊ'], ['花盆裡裝滿了鬆軟的（　）土。', '泥', '呢', 'ㄋㄧˊ']
+] };
+var ZYM_U = { "第十課 狐狸的故事": [
+  ['泥', [['泥巴', 'ㄋㄧˊ', '小豬在「泥」巴裡打滾。'], ['拘泥', 'ㄋㄧˋ', '寫作文不要太拘「泥」，可以多發揮想像力。']]],
+  ['泥', [['泥土', 'ㄋㄧˊ', '花盆裡的「泥」土要常常鬆一鬆。'], ['拘泥', 'ㄋㄧˋ', '玩遊戲不用拘「泥」規則，大家開心最重要。']]]
+] };
+var IDIOMS_U = { "第十課 狐狸的故事": [
+  ['狐假虎威', ['弟弟仗著哥哥在旁邊，就對別人大呼小叫，真是（　）。', '他靠著班長的名義，到處命令同學做事，根本是（　）。'], 'A'],
+  ['難兄難弟', ['兩個人都忘了帶作業，一起被老師留下來，真是一對（　）。', '下大雨時，我和表弟都沒帶傘，淋成落湯雞，成了（　）。'], 'B'],
+  ['前功盡棄', ['拼圖只差最後一片，卻被小貓撞翻，害我（　）。', '練了一整個月的鋼琴，現在放棄的話就會（　）。'], 'C'],
+  ['心驚肉跳', ['半夜突然打了一聲響雷，嚇得我（　）。', '看到小朋友差點跌下樓梯，媽媽嚇得（　）。'], 'D'],
+  ['千方百計', ['消防員（　）地想辦法，終於救出卡在樹上的小貓。', '為了學會騎腳踏車，妹妹（　）地找方法練習。'], 'E'],
+  ['理直氣壯', ['他確定自己沒有做錯，所以（　）地說出事情的經過。', '東西明明是我撿到交給老師的，我當然可以（　）地說清楚。'], 'F']
+] };
 var ZYH = [
   ['小狗跑得很（　）。', '快', '塊', 'ㄎㄨㄞˋ'], ['弟弟很（　）興地跳起來。', '高', '搞', 'ㄍㄠ'], ['（　）天是晴天。', '今', '金', 'ㄐㄧㄣ'],
   ['我（　）家寫功課。', '在', '再', 'ㄗㄞˋ'], ['請你（　）說一次。', '再', '在', 'ㄗㄞˋ'], ['媽媽帶我去（　）書。', '買', '賣', 'ㄇㄞˇ'],
@@ -5129,14 +5177,15 @@ var GEN = {
   },
   zy2: function (subj, uf) {
     if (!okU(uf, UX)) return null;
-    if (Math.random() < 0.6) {
-      var r = rnd(ZYH);
-      return { t: 'zy2', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '字音字型', q: '字音字型：' + r[0], s: r[0], step1: { o: shuffle([r[1], r[2]]), a: r[1] }, step2: { o: shuffle([r[3]].concat(toneVars(r[3], 2))), a: r[3] },
+    var uH = uPick(ZYH_U, uf), uM = uPick(ZYM_U, uf), HL = uH.list.length ? uH.list : ZYH, ML = uH.list.length ? uM.list : ZYM, zu = uH.unit || UX, zref = uH.unit ? uH.unit + '，字音字形辨析' : UX + '，頁數待補';
+    if (!ML.length || Math.random() < (uH.list.length ? 0.85 : 0.6)) {
+      var r = rnd(HL);
+      return { t: 'zy2', subj: 'chi', unit: zu, ref: zref, kind: '字音字型', q: '字音字型：' + r[0], s: r[0], step1: { o: shuffle([r[1], r[2]]), a: r[1] }, step2: { o: shuffle([r[3]].concat(toneVars(r[3], 2))), a: r[3] },
         answer: r[1] + '（' + r[3] + '）', explain: '空格要填「' + r[1] + '」，讀作' + r[3] + '。', pts: 2, key: 'zy' + r[0] };
     }
-    var m = rnd(ZYM), cs = shuffle(m[1]), cs0 = cs[0];
+    var m = rnd(ML), cs = shuffle(m[1]), cs0 = cs[0];
     var rd = m[1].map(function (x) { return x[1]; }), extra = toneVars(rd[0], 2).filter(function (x) { return rd.indexOf(x) < 0; })[0];
-    return { t: 'zy2', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '字音字型（多音字）', q: '多音字：「' + m[0] + '」在這個句子裡怎麼念？\n' + cs0[2], s: cs0[2], step1: null, step2: { o: shuffle(rd.concat([extra])), a: cs0[1] },
+    return { t: 'zy2', subj: 'chi', unit: zu, ref: zref, kind: '字音字型（多音字）', q: '多音字：「' + m[0] + '」在這個句子裡怎麼念？\n' + cs0[2], s: cs0[2], step1: null, step2: { o: shuffle(rd.concat([extra])), a: cs0[1] },
       answer: cs0[1], explain: '「' + m[0] + '」是多音字，在「' + cs0[0] + '」裡讀' + cs0[1] + '。', pts: 1, key: 'zm' + cs0[2] };
   },
   flower: function (subj, uf) {
@@ -5194,10 +5243,11 @@ var GEN = {
   },
   idiom: function (subj, uf) {
     if (!okU(uf, UX)) return null;
-    var six = [], used = ''; shuffle(IDIOMS).forEach(function (x) { if (six.length < 6 && !x[2].split('').some(function (g) { return used.indexOf(g) >= 0; })) { six.push(x); used += x[2]; } });
+    var uI = uPick(IDIOMS_U, uf), IL = uI.list.length >= 6 ? uI.list.map(function (x) { return [x[0], rnd(x[1]), x[2]]; }) : IDIOMS, iu = uI.list.length >= 6 ? uI.unit : UX;
+    var six = [], used = ''; shuffle(IL).forEach(function (x) { if (six.length < 6 && !x[2].split('').some(function (g) { return used.indexOf(g) >= 0; })) { six.push(x); used += x[2]; } });
     var words = shuffle(six).map(function (x, i) { return { code: LET[i], w: x[0] }; });
     var items = shuffle(six).map(function (x) { return { s: x[1], a: words.filter(function (w) { return w.w === x[0]; })[0].code }; });
-    return { t: 'idiom', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '成語應用', q: '成語應用：把成語的代號填進句子的括號裡', words: words, items: items, pts: items.length, key: 'id' + items.map(function (x) { return x.a; }).join('') + words.map(function (w) { return w.w; }).join(''),
+    return { t: 'idiom', subj: 'chi', unit: iu, ref: iu === UX ? UX + '，頁數待補' : iu + '，生字延伸成語', kind: '成語應用', q: '成語應用：把成語的代號填進句子的括號裡', words: words, items: items, pts: items.length, key: 'id' + items.map(function (x) { return x.a; }).join('') + words.map(function (w) { return w.w; }).join(''),
       answer: items.map(function (it, k) { var w = words.filter(function (x) { return x.code === it.a; })[0]; return (k + 1) + '. ' + it.a + ' ' + w.w; }).join('　'), explain: '先看句子的意思，再選最合適的成語。' };
   },
   picword: function (subj, uf) {
