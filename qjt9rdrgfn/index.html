@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1796733593"><script>(function(){var B="1796733593";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1796735229"><script>(function(){var B="1796735229";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -5656,7 +5656,9 @@ function updateBar() {
   if (!PM) return; var n = 0; PM.qs.forEach(function (q, i) { if (answered(q, PM.R[i])) n++; });
   var el = $('#pcount'); if (el) el.textContent = '已作答 ' + n + ' / ' + PM.qs.length;
 }
-function gradeQ(q, r, i) {
+/* 計分：一律 1 題 1 分；有好幾格的題目（字音字型、成語配對…）要全部答對才得分 */
+function gradeQ(q, r, i) { var g = gradeQRaw(q, r, i); return { got: g.got >= g.pts && g.pts > 0 ? 1 : 0, pts: 1, self: g.self, pending: g.pending, rawGot: g.got, rawPts: g.pts }; }
+function gradeQRaw(q, r, i) {
   var t = q.t;
   if (q.self) { var m = PM && PM.marks[i]; return { got: m === 1 ? 1 : 0, pts: 1, self: true, pending: m === undefined }; }
   if (t === 'choice') return { got: r === q.answer ? 1 : 0, pts: 1 };
@@ -5773,7 +5775,7 @@ function paperView() {
 /* --- 交卷與批改 --- */
 function reviewHTML(q, i, g) {
   var h = '<div class="review pbody" style="gap:8px">';
-  if (!q.self) h += '<p><b style="color:var(--' + (g.got === g.pts ? 'green' : 'red') + ')">' + (g.got === g.pts ? '答對了！' : g.got > 0 ? '部分答對（' + g.got + ' / ' + g.pts + '）' : '答錯了') + '</b>　<span class="small muted">你的答案：' + puncTxt(q, userText(q, PM.R[i])) + '</span></p>';
+  if (!q.self) h += '<p><b style="color:var(--' + (g.got === g.pts ? 'green' : 'red') + ')">' + (g.got === g.pts ? '答對了！' : g.rawGot > 0 ? '部分答對（' + g.rawGot + ' / ' + g.rawPts + '），要全部答對才得分' : '答錯了') + '</b>　<span class="small muted">你的答案：' + puncTxt(q, userText(q, PM.R[i])) + '</span></p>';
   if (q.self || PM.answers !== false) h += '<div class="modelbox"><p>' + (q.self ? '範例：' : '正確答案：') + '<b>' + puncTxt(q, q.answer) + '</b></p>' + (q.explain ? '<p class="small">' + esc(q.explain) + '</p>' : '') + '</div>';
   if (q.t === 'oral') h += '<button class="btn say" data-act="say" data-w="' + esc(oralSpeakText(q.text)) + '">🔊 聽標準發音</button>';
   if (q.self) h += '<div class="selfmark" id="sm' + i + '"><span>' + (q.t === 'oral' ? '家長聽完，評一評：' : '對照範例，自己評一評：') + '</span><button class="btn" data-act="selfm" data-i="' + i + '" data-v="1">○ ' + (q.t === 'oral' ? '念對了' : '寫對了') + '</button><button class="btn no" data-act="selfm" data-i="' + i + '" data-v="0">✕ 要再練習</button></div>';
