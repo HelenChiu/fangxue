@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1796731237"><script>(function(){var B="1796731237";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1796731957"><script>(function(){var B="1796731957";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -4153,7 +4153,7 @@ var CHT11 = [
   TF('chi', "第十一課 巨人的花園", "「築起高牆」是巨人的行為，「免得孩子們跑進來」是他這麼做的目的。", "對", "免得……說明這樣做的目的。"),
   /* 重點複習：生字延伸成語、句型（免得／能…也能…）、修辭補給站（類疊、排比、轉化），原創題 */
   B('chi', "第十一課 巨人的花園", "「花園裡還是冷冷清清」的「冷冷清清」用了哪一種修辭？", ["類疊", "排比", "轉化"], "類疊", "同一個字重複出現（冷冷、清清），就是類疊。"),
-  B('chi', "第十一課 巨人的花園", "下面哪一句用了「類疊」修辭？", ["小溪彎彎曲曲地流過村莊。", "小鳥在樹上唱歌。", "我喜歡吃蘋果。"], "類疊", "「彎彎曲曲」重複了相同的字，是類疊。"),
+  B('chi', "第十一課 巨人的花園", "下面哪一句用了「類疊」修辭？", ["小溪彎彎曲曲地流過村莊。", "小鳥在樹上唱歌。", "我喜歡吃蘋果。"], "小溪彎彎曲曲地流過村莊。", "「彎彎曲曲」重複了相同的字，是類疊。"),
   B('chi', "第十一課 巨人的花園", "「他們走過的地方，草綠了；跑過的地方，花開了。」用了哪一種修辭？", ["排比", "類疊", "轉化"], "排比", "句子的結構相同、一句接著一句排列，就是排比。"),
   B('chi', "第十一課 巨人的花園", "下面哪一句用了「排比」修辭？", ["春天，花開了；夏天，蟬叫了；秋天，葉落了。", "天上有一朵白雲。", "弟弟哭了。"], "春天，花開了；夏天，蟬叫了；秋天，葉落了。", "三個結構相同的句子排在一起，是排比。"),
   B('chi', "第十一課 巨人的花園", "「春天跟著孩子們的笑聲，又回到花園裡來了。」把春天寫得像人一樣，這是哪一種修辭？", ["轉化（擬人）", "排比", "類疊"], "轉化（擬人）", "把不是人的東西寫成像人一樣會動作、有感情，是轉化裡的擬人。"),
@@ -5148,6 +5148,8 @@ function charPool(uf) {
   return uf ? out.filter(function (c) { return okU(uf, c.unit); }) : out;
 }
 /* 有選單元時，只出該單元的內容；範例、通用題（單元待補）只在沒選單元（全部）時出現 */
+/* 修辭題：題目在問修辭（類疊、排比、轉化、譬喻、設問…），從「基礎題」移到「修辭」題型 */
+function isRhet(q) { return q.subj === 'chi' && /修辭|類疊|排比|轉化|擬人|譬喻|設問|誇飾|摹寫|用了疊字/.test(q.q) && !/結構/.test(q.q); }
 function okU(uf, u) { return !uf || uf.indexOf(u) >= 0; }
 function mkChoice(o) { o.t = 'choice'; o.o = shuffle(o.options); o.pts = 1; o.alt = []; return o; }
 function toneVars(zy, n) {
@@ -5196,7 +5198,7 @@ var GEN = {
     return mkChoice({ subj: 'chi', unit: UX, ref: '課本標點符號表 P145–148', kind: '標點符號應用', q: p[0], options: p[1].slice(), answer: p[2], explain: p[3], key: 'pu' + p[0] });
   },
   base: function (subj, uf, fixed) {
-    var pool = fixed ? [fixed] : qpool(subj).filter(function (q) { return okU(uf, q.unit); });
+    var pool = fixed ? [fixed] : qpool(subj).filter(function (q) { return okU(uf, q.unit) && !isRhet(q); });
     if (!pool.length) return null;
     var q = rnd(pool), o = { t: q.type, subj: q.subj, unit: q.unit, ref: q.ref, kind: q.svg ? '看圖題' : '基礎題', q: q.q, answer: q.answer, alt: q.alt || [], explain: q.explain || '', pts: 1, key: q.svg ? q.q + '|' + q.answer : q.q, svg: q.svg };
     if (q.type === 'choice') o.o = shuffle(q.options);
@@ -5321,12 +5323,12 @@ var GEN = {
   }
 };
 var TYPES = {
-  chi: [['base', '基礎題'], ['radical', '考部首'], ['phrase', '短語練習'], ['sentence', '句型練習'], ['idiom', '成語應用'], ['zy2', '字音字型'], ['punct', '標點符號應用'], ['flower', '生字花'], ['zifill', '生字填寫'], ['tian', '生字田字格']],
+  chi: [['base', '基礎題'], ['radical', '考部首'], ['phrase', '短語練習'], ['sentence', '句型練習'], ['rhet', '修辭'], ['idiom', '成語應用'], ['zy2', '字音字型'], ['punct', '標點符號應用'], ['flower', '生字花'], ['zifill', '生字填寫'], ['tian', '生字田字格']],
   eng: [['base', '基礎題'], ['four', '四線格書寫'], ['picword', '看圖選字'], ['lw', 'Listen and write'], ['rc', 'Read and Choose'], ['lrw', 'Look, read, and write'], ['oral', '口試練習']],
   math: [['base', '基礎題'], ['mchoice', '選擇題'], ['mfill', '填充題'], ['mcalc', '做做看 / 算算看'], ['mtf', '勾選題 / 是非題'], ['mapp', '應用題（素養/綜合題）'], ['madv', '進階挑戰題'], ['mvert', '直式算式'], ['mvfill', '直式算法填空'], ['m99', '九九乘法表']], nat: [['base', '基礎題'], ['ntf', '是非題'], ['nch', '選擇題'], ['nmatch', '連連看'], ['nfill', '選填題'], ['nck', '勾選題'], ['npic', '圖文題'], ['nread', '閱讀題型']], soc: [['base', '基礎題'], ['stf', '是非題'], ['sch', '選擇題'], ['sfill', '填充題'], ['sread', '閱讀素養題'], ['sck', '勾選題']], hea: [['base', '基礎題'], ['hsit', '情境素養'], ['hshort', '簡答題'], ['hmatch', '連連看'], ['hch', '選擇題']]
 };
 var EXSPEC = {
-  chi: [['base', 4], ['radical', 3], ['zy2', 4], ['zifill', 3], ['sentence', 3], ['idiom', 1], ['flower', 1], ['phrase', 1], ['tian', 1]],
+  chi: [['base', 3], ['rhet', 1], ['radical', 3], ['zy2', 4], ['zifill', 3], ['sentence', 3], ['idiom', 1], ['flower', 1], ['phrase', 1], ['tian', 1]],
   eng: [['base', 5], ['picword', 4], ['rc', 5], ['lw', 4], ['lrw', 2], ['four', 1]],
   math: [['base', 8], ['mcalc', 4], ['mtf', 3], ['mapp', 4], ['madv', 1]], nat: [['base', 6], ['ntf', 3], ['nck', 2], ['nmatch', 2], ['nfill', 2], ['npic', 3], ['nread', 2]], soc: [['stf', 5], ['sck', 3], ['sch', 5], ['sfill', 4], ['sread', 3]], hea: [['base', 8], ['hch', 4], ['hsit', 4], ['hmatch', 2], ['hshort', 2]]
 };
@@ -5920,7 +5922,7 @@ function printHTML(q, n) {
   return h + '</div>';
 }
 var SH = { subj: 'chi', unit: [], types: {}, n: 5, answers: true, pages: null, qs: null, busy: '' };
-function shOn(subj, k) { return !!SH.types[subj + k]; }
+function shOn(subj, k) { var v = SH.types[subj + k]; if (v === undefined && k === 'rhet') v = SH.types[subj + 'base']; return !!v; }
 function sheetTypes(subj) { var ks = TYPES[subj].map(function (t) { return t[0]; }).filter(function (k) { return shOn(subj, k); }); return ks.length ? ks : ['base']; }
 function paginate(qs, title, scope, withAns) {
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;'; document.body.appendChild(host);
@@ -6253,7 +6255,7 @@ function classView() {
     '<label class="row small" style="gap:8px"><input id="czans" type="checkbox"' + (CZ.answers !== false ? ' checked' : '') + '> 最後附上解答頁</label></div>' +
     '<div class="row bigact"><button class="btn primary" data-act="czgo">開始班級考試</button></div>';
 }
-function czOn(subj, k) { return !!CZ.types[subj + k]; }
+function czOn(subj, k) { var v = CZ.types[subj + k]; if (v === undefined && k === 'rhet') v = CZ.types[subj + 'base']; return !!v; }
 function startClass() {
   var uf = CZ.unit.length ? CZ.unit.slice() : null, keys = TYPES[CZ.subj].map(function (t) { return t[0]; }).filter(function (k) { return czOn(CZ.subj, k); });
   if (!keys.length) { toast('請至少選一種題型'); return; }
@@ -7585,6 +7587,7 @@ var M_TF = {
   8: [['同一個圓的直徑是半徑的 2 倍。', 1], ['同一個圓裡，所有的半徑都一樣長。', 1], ['圓心到圓上任一點的線段叫做直徑。', 0, '那叫做半徑。'], ['半徑 5 公分的圓，直徑是 10 公分。', 1], ['同一個圓只能畫出一條直徑。', 0, '可以畫出很多條直徑。']]
 };
 function vBox(op, a, b, c) { return vertSvg(op, [String(a), String(b), String(c).replace(/\d/g, '□')]); }
+GEN.rhet = function (subj, uf) { var pool = qpool('chi').filter(function (q) { return okU(uf, q.unit) && isRhet(q); }); if (!pool.length) return null; var o = GEN.base('chi', null, rnd(pool)); if (o) { o.kind = '修辭'; o.key = 'rh' + o.key; } return o; };
 GEN.mchoice = function (subj, uf) { return mPool(uf, function (q) { return q.type === 'choice'; }, '選擇題'); };
 GEN.mfill = function (subj, uf) { return mPool(uf, function (q) { return q.type === 'fill' && !isCalcQ(q) && !isAppQ(q); }, '填充題'); };
 /* 九九乘法表（基礎複習，不分單元，自由加選） */
