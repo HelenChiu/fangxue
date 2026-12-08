@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1796730837"><script>(function(){var B="1796730837";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1796731237"><script>(function(){var B="1796731237";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -4827,8 +4827,8 @@ var SENT_K = [
   ['並列', '新買的西瓜【又】大【又】甜，全家都搶著吃。'],
   ['並列', '奶奶【一面】摘菜，【一面】跟我說小時候的故事。'],
   ['並列', '這間書店【既】安靜【又】明亮，很適合看書。'],
-  ['並列', '小狗【能】幫忙看家，【也能】陪我們散步。'],
-  ['並列', '阿姨【能】說流利的英語，【也能】說一點日語。'],
+  ['並列', '小狗【能】幫忙看家，【也能】陪我們散步。', '第十一課 巨人的花園'],
+  ['並列', '阿姨【能】說流利的英語，【也能】說一點日語。', '第十一課 巨人的花園'],
   ['承接', '小狗【一】看到主人回家，【就】開心地搖尾巴。'],
   ['承接', '我們【先】把桌面擦乾淨，【再】把作品擺上去。'],
   ['承接', '做蛋糕時，【首先】要打蛋，【接著】加麵粉，【最後】放進烤箱。'],
@@ -4860,17 +4860,17 @@ var SENT_K = [
   ['選擇', '他【寧可】多走一段路，【也不】闖紅燈。'],
   ['選擇', '【與其】在家發呆，【不如】出去曬曬太陽。'],
   ['選擇', '桌上的蛋糕【不是】買的，【而是】姊姊親手做的。'],
-  ['目的', '過馬路要先看清楚左右，【免得】發生危險。'],
-  ['目的', '我把重要的事寫在本子上，【免得】忘記。'],
-  ['目的', '媽媽把熱湯放涼一點，【免得】我燙到嘴巴。'],
+  ['目的', '過馬路要先看清楚左右，【免得】發生危險。', '第十一課 巨人的花園'],
+  ['目的', '我把重要的事寫在本子上，【免得】忘記。', '第十一課 巨人的花園'],
+  ['目的', '媽媽把熱湯放涼一點，【免得】我燙到嘴巴。', '第十一課 巨人的花園'],
   ['目的', '他每天複習功課，【以免】考試時手忙腳亂。']
 ];
 /* 句型：segs 裡 1 表示連結詞 */
 var SENT = [
-  { pat: '…免得…', kind: '目的複句', segs: [['出門前先看天氣預報，', 0], ['免得', 1], ['被大雨淋溼。', 0]] },
-  { pat: '…免得…', kind: '目的複句', segs: [['我把玩具收進箱子裡，', 0], ['免得', 1], ['弟弟踩到跌倒。', 0]] },
-  { pat: '能…也能…', kind: '並列複句', segs: [['小鳥', 0], ['能', 1], ['在天空飛翔，', 0], ['也能', 1], ['在樹枝上唱歌。', 0]] },
-  { pat: '能…也能…', kind: '並列複句', segs: [['我們的班長', 0], ['能', 1], ['把字寫得很漂亮，', 0], ['也能', 1], ['畫出生動的圖畫。', 0]] },
+  { u: '第十一課 巨人的花園', pat: '…免得…', kind: '目的複句', segs: [['出門前先看天氣預報，', 0], ['免得', 1], ['被大雨淋溼。', 0]] },
+  { u: '第十一課 巨人的花園', pat: '…免得…', kind: '目的複句', segs: [['我把玩具收進箱子裡，', 0], ['免得', 1], ['弟弟踩到跌倒。', 0]] },
+  { u: '第十一課 巨人的花園', pat: '能…也能…', kind: '並列複句', segs: [['小鳥', 0], ['能', 1], ['在天空飛翔，', 0], ['也能', 1], ['在樹枝上唱歌。', 0]] },
+  { u: '第十一課 巨人的花園', pat: '能…也能…', kind: '並列複句', segs: [['我們的班長', 0], ['能', 1], ['把字寫得很漂亮，', 0], ['也能', 1], ['畫出生動的圖畫。', 0]] },
   { pat: '有的…有的…', kind: '並列複句', segs: [['公園裡，', 0], ['有的', 1], ['小朋友在盪鞦韆，', 0], ['有的', 1], ['小朋友在玩沙。', 0]] },
   { pat: '有的…有的…有的…', kind: '並列複句', segs: [['操場上，', 0], ['有的', 1], ['人在跑步，', 0], ['有的', 1], ['人在打球，', 0], ['有的', 1], ['人在跳繩。', 0]] },
   { pat: '一…就…', kind: '承接複句', segs: [['小明', 0], ['一', 1], ['回到家，', 0], ['就', 1], ['先洗手。', 0]] },
@@ -5098,7 +5098,7 @@ function selUnits(subj) {
 }
 /* 好幾課合在一起的單元名稱（例如「第一課…、第二課…、學習地圖一」）：選單先隱藏，題目跟著裡面的各課出 */
 function comboU(u) { return String(u || '').split('、').filter(function (x) { return /第.+課|學習地圖|單元/.test(x); }).length >= 2; }
-function inU(sel, u) { if (!sel || !sel.length || GENU[u]) return true; var one = function (x) { return typeof sel === 'string' ? sel === x : sel.indexOf(x) >= 0; }; return one(u) || (comboU(u) && String(u).split('、').some(function (x) { return one(x.trim()); })); }
+function inU(sel, u) { if (!sel || !sel.length) return true; if (GENU[u]) return false; var one = function (x) { return typeof sel === 'string' ? sel === x : sel.indexOf(x) >= 0; }; return one(u) || (comboU(u) && String(u).split('、').some(function (x) { return one(x.trim()); })); }
 function togU(arr, v) { if (!v) return []; var i = arr.indexOf(v); if (i >= 0) { arr.splice(i, 1); return arr; } arr.push(v); return arr; }
 function qpool(subj, unit) { var bad = badMids(); return (isOff('sample') ? [] : SAMPLE_Q).concat(isOff('bank') ? [] : BANK, isOff('natmid') ? [] : NATB, isOff('socmid') ? [] : SOCB, isOff('socfin') ? [] : SOCB2, isOff('chirev') ? [] : CHRV, isOff('mathwb') ? [] : MWB, isOff('mathwb2') ? [] : MWB2, isOff('mathmwb3') ? [] : MWB3, isOff('mathmwb4') ? [] : MWB4, isOff('mathmwbr1') ? [] : MWBR1, isOff('mathmwb5') ? [] : MWB5, isOff('mathmwb6') ? [] : MWB6, isOff('mathmwb7') ? [] : MWB7, isOff('mathmwb8') ? [] : MWB8, isOff('mathmwb9') ? [] : MWB9, isOff('mathmwbr2') ? [] : MWBR2, isOff('chiwb12') ? [] : CHW, isOff('chiwb36') ? [] : CHW2, isOff('chiwb711') ? [] : CHW3, isOff('chiwb12b') ? [] : CHW4, isOff('chitext') ? [] : CHT8, isOff('chitext') ? [] : CHT9, isOff('chitext') ? [] : CHT10, isOff('chitext') ? [] : CHTM3, isOff('chitext') ? [] : CHT11, isOff('chitext') ? [] : CHT12, isOff('chitext') ? [] : CHTM4, isOff('engu3') ? [] : ENB3, S.questions, subj === 'math' ? picPool() : []).filter(function (q) { var dk = q.unit + '|' + String(q.q).replace(/\s+/g, '') + '|' + String(q.answer); if (this[dk]) return false; if (!q.retired && q.subj === subj) this[dk] = 1; return !q.retired && q.subj === subj && inU(unit, q.unit) && !(q.mid && bad[q.mid]) && !leaky(fixQ(q)); }, {}).map(withPic); }
 function ppool(subj, unit) { var bad = badMids(); return (isOff('sample') ? [] : SAMPLE_P).concat(isOff('bank') ? [] : BANK_P, isOff('natmid') ? [] : NATB_P, isOff('socmid') ? [] : SOCB_P, isOff('socfin') ? [] : SOCB2_P, S.pairs).filter(function (p) { var dk = p.unit + '|' + p.a + '|' + p.b; if (this[dk]) return false; if (!p.retired && p.subj === subj) this[dk] = 1; return !p.retired && p.subj === subj && inU(unit, p.unit) && !(p.mid && bad[p.mid]); }, {}); }
@@ -5147,7 +5147,8 @@ function charPool(uf) {
   });
   return uf ? out.filter(function (c) { return okU(uf, c.unit); }) : out;
 }
-function okU(uf, u) { return !uf || GENU[u] || uf.indexOf(u) >= 0; }
+/* 有選單元時，只出該單元的內容；範例、通用題（單元待補）只在沒選單元（全部）時出現 */
+function okU(uf, u) { return !uf || uf.indexOf(u) >= 0; }
 function mkChoice(o) { o.t = 'choice'; o.o = shuffle(o.options); o.pts = 1; o.alt = []; return o; }
 function toneVars(zy, n) {
   var base = zy.replace(/[ˊˇˋ˙]/g, ''), all = [base, base + 'ˊ', base + 'ˇ', base + 'ˋ', '˙' + base].filter(function (x) { return x !== zy; });
@@ -5214,8 +5215,8 @@ var GEN = {
     q.chip = true; return q;
   },
   zy2: function (subj, uf) {
-    if (!okU(uf, UX)) return null;
-    var uH = uPick(ZYH_U, uf), uM = uPick(ZYM_U, uf), HL = uH.list.length ? uH.list : ZYH, ML = uH.list.length ? uM.list : ZYM, zu = uH.unit || UX, zref = uH.unit ? uH.unit + '，字音字形辨析' : UX + '，頁數待補';
+    var uH = uPick(ZYH_U, uf), uM = uPick(ZYM_U, uf); if (!uH.list.length && !okU(uf, UX)) return null;
+    var HL = uH.list.length ? uH.list : ZYH, ML = uH.list.length ? uM.list : ZYM, zu = uH.unit || UX, zref = uH.unit ? uH.unit + '，字音字形辨析' : UX + '，頁數待補';
     if (!ML.length || Math.random() < (uH.list.length ? 0.85 : 0.6)) {
       var hi = Math.floor(Math.random() * HL.length), r = HL[hi]; if (uH.list.length) { zu = uH.us[hi]; zref = zu + '，字音字形辨析'; }
       return { t: 'zy2', subj: 'chi', unit: zu, ref: zref, kind: '字音字型', q: '字音字型：' + r[0], s: r[0], step1: { o: shuffle([r[1], r[2]]), a: r[1] }, step2: { o: shuffle([r[3]].concat(toneVars(r[3], 2))), a: r[3] },
@@ -5246,33 +5247,34 @@ var GEN = {
     return { t: 'tian', subj: 'chi', unit: c.unit, ref: c.ref, kind: '生字田字格', q: '看注音寫國字：' + w.replace(c.c, '（' + c.zy + '）'), zy: c.zy, word: w.replace(c.c, '（　）'), c: c.c, answer: c.c, model: c.c, explain: '「' + c.c + '」讀作' + c.zy + '，例如：' + c.w.join('、') + '。', pts: 1, self: true, key: 'ti' + c.c };
   },
   sentence: function (subj, uf) {
-    if (!okU(uf, UX)) return null;
-    var s = rnd(SENT), r = Math.random(), plain = s.segs.map(function (x) { return x[0]; }).join('');
+    var SP = uf ? SENT.filter(function (z) { return z.u && uf.indexOf(z.u) >= 0; }) : SENT, KP = uf ? SENT_K.filter(function (z) { return z[2] && uf.indexOf(z[2]) >= 0; }) : SENT_K;
+    if (!SP.length && !KP.length) return null;
+    var s = SP.length ? rnd(SP) : null, r = !SP.length ? Math.random() * 0.4 : !KP.length ? 1 : Math.random(), plain = s ? s.segs.map(function (x) { return x[0]; }).join('') : '', su = s && s.u ? s.u : UX, sref = s && s.u ? s.u + '，句型練習' : UX + '，頁數待補';
     /* 新考法：看例句，寫出（或選出）句型類別 */
     if (r < 0.4) {
-      var e = rnd(SENT_K), kd = e[0], sk = e[1].replace(/[【】]/g, ''), cw = (e[1].match(/【[^】]+】/g) || []).map(function (x) { return x.slice(1, -1); }).join('…') + '…';
+      var e = rnd(KP), eu = e[2] || UX, eref = e[2] ? e[2] + '，句型練習' : UX + '，頁數待補', kd = e[0], sk = e[1].replace(/[【】]/g, ''), cw = (e[1].match(/【[^】]+】/g) || []).map(function (x) { return x.slice(1, -1); }).join('…') + '…';
       var exK = kd + '句：連結詞是「' + cw + '」。', kinds = ['並列', '承接', '因果', '轉折', '遞進', '假設', '條件', '選擇', '目的'];
-      if (r < 0.22) return { t: 'fill', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '請看例句，寫出這是哪一種句型類別？\n' + e[1] + '\n答：（　　）句', alt: [kd + '句', kd + '複句'],
+      if (r < 0.22) return { t: 'fill', subj: 'chi', unit: eu, ref: eref, kind: '句型練習（句型類別）', q: '請看例句，寫出這是哪一種句型類別？\n' + e[1] + '\n答：（　　）句', alt: [kd + '句', kd + '複句'],
         answer: kd, explain: '這是' + exK, pts: 1, key: 'sk' + sk };
-      if (r < 0.32) return mkChoice({ subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '下面這個句子是哪一種句型？\n' + sk, options: [kd + '句'].concat(shuffle(kinds.filter(function (k) { return k !== kd; })).slice(0, 2).map(function (k) { return k + '句'; })), answer: kd + '句', explain: '這是' + exK, key: 'sk' + sk });
+      if (r < 0.32) return mkChoice({ subj: 'chi', unit: eu, ref: eref, kind: '句型練習（句型類別）', q: '下面這個句子是哪一種句型？\n' + sk, options: [kd + '句'].concat(shuffle(kinds.filter(function (k) { return k !== kd; })).slice(0, 2).map(function (k) { return k + '句'; })), answer: kd + '句', explain: '這是' + exK, key: 'sk' + sk });
       var others = shuffle(SENT_K.filter(function (z) { return z[0] !== kd; })), picks = [], seenK = {};
       others.forEach(function (z) { if (picks.length < 2 && !seenK[z[0]]) { seenK[z[0]] = 1; picks.push(z[1].replace(/[【】]/g, '')); } });
-      return mkChoice({ subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（句型類別）', q: '下面哪一個句子是「' + kd + '句」？', options: [sk].concat(picks), answer: sk, explain: '「' + sk + '」是' + exK, key: 'sk' + sk });
+      return mkChoice({ subj: 'chi', unit: eu, ref: eref, kind: '句型練習（句型類別）', q: '下面哪一個句子是「' + kd + '句」？', options: [sk].concat(picks), answer: sk, explain: '「' + sk + '」是' + exK, key: 'sk' + sk });
     }
     r = Math.random();
     if (r < 0.5) {
       /* 簡答：看完整的句子，寫出連結詞（寫「一、就」「一就」「一…就…」都算對） */
       var wd = s.pat.split('…').filter(function (x) { return x; }), uq = wd.filter(function (x, k) { return wd.indexOf(x) === k; });
       var alts = [wd.join(''), uq.join('、'), uq.join(''), s.pat, s.pat.replace(/…$/, ''), uq.join('…'), uq.join('…') + '…'];
-      return { t: 'fill', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習', q: '找一找：下面這個句子用了哪些連結詞？請寫出來。\n' + plain + '\n（連結詞不只一個，中間用「、」隔開）', alt: alts,
+      return { t: 'fill', subj: 'chi', unit: su, ref: sref, kind: '句型練習', q: '找一找：下面這個句子用了哪些連結詞？請寫出來。\n' + plain + '\n（連結詞不只一個，中間用「、」隔開）', alt: alts,
         answer: wd.join('、'), explain: '這是「' + s.pat + '」的' + s.kind + '，連結詞是：' + s.pat.replace(/…/g, '、') + '。', pts: 1, key: 'mk' + plain };
     }
     if (r < 0.8) {
       var txt = s.segs.map(function (x) { return x[1] ? '（　）' : x[0]; }).join(''), pats = [];
       SENT.forEach(function (z) { if (pats.indexOf(z.pat) < 0 && z.pat !== s.pat && !(SENT_FAM[z.pat] && SENT_FAM[z.pat] === SENT_FAM[s.pat])) pats.push(z.pat); });
-      return mkChoice({ subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（連結詞）', q: '括號裡要填哪一組連結詞？\n' + txt, options: [s.pat].concat(shuffle(pats).slice(0, 2)), answer: s.pat, explain: '完整的句子是：' + plain + '（' + s.kind + '）', key: 'mc' + plain });
+      return mkChoice({ subj: 'chi', unit: su, ref: sref, kind: '句型練習（連結詞）', q: '括號裡要填哪一組連結詞？\n' + txt, options: [s.pat].concat(shuffle(pats).slice(0, 2)), answer: s.pat, explain: '完整的句子是：' + plain + '（' + s.kind + '）', key: 'mc' + plain });
     }
-    return { t: 'text', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '句型練習（造句）', q: '請用「' + s.pat + '」造一個句子。（' + s.kind + '）', answer: plain, model: plain, explain: '參考句子：' + plain, pts: 1, self: true, key: 'sw' + plain };
+    return { t: 'text', subj: 'chi', unit: su, ref: sref, kind: '句型練習（造句）', q: '請用「' + s.pat + '」造一個句子。（' + s.kind + '）', answer: plain, model: plain, explain: '參考句子：' + plain, pts: 1, self: true, key: 'sw' + plain };
   },
   phrase: function (subj, uf) {
     if (!okU(uf, UX)) return null;
@@ -5280,8 +5282,8 @@ var GEN = {
     return { t: 'text', subj: 'chi', unit: UX, ref: UX + '，頁數待補', kind: '短語練習', q: '例句：' + p.ex + '\n請照下面的結構，寫出另一個短語：\n' + p.st, answer: PHX[p.st] || p.ex, model: PHX[p.st] || p.ex, explain: '例句：' + p.ex + '；參考答案：' + (PHX[p.st] || p.ex), pts: 1, self: true, key: 'ph' + p.st };
   },
   idiom: function (subj, uf) {
-    if (!okU(uf, UX)) return null;
-    var uI = uPick(IDIOMS_U, uf), IL = uI.list.length >= 6 ? uI.list.map(function (x) { return [x[0], rnd(x[1]), x[2]]; }) : IDIOMS, iu = uI.list.length >= 6 ? uI.unit : UX;
+    var uI = uPick(IDIOMS_U, uf); if (uI.list.length < 6 && !okU(uf, UX)) return null;
+    var IL = uI.list.length >= 6 ? uI.list.map(function (x) { return [x[0], rnd(x[1]), x[2]]; }) : IDIOMS, iu = uI.list.length >= 6 ? uI.unit : UX;
     var six = [], used = ''; shuffle(IL).forEach(function (x) { if (six.length < 6 && !x[2].split('').some(function (g) { return used.indexOf(g) >= 0; })) { six.push(x); used += x[2]; } });
     var words = shuffle(six).map(function (x, i) { return { code: LET[i], w: x[0] }; });
     var items = shuffle(six).map(function (x) { return { s: x[1], a: words.filter(function (w) { return w.w === x[0]; })[0].code }; });
@@ -7588,7 +7590,9 @@ GEN.mfill = function (subj, uf) { return mPool(uf, function (q) { return q.type 
 /* 九九乘法表（基礎複習，不分單元，自由加選） */
 var U99 = '九九乘法表（基礎複習）'; GENU[U99] = 1;
 GEN.m99 = function (subj, uf) {
-  var a = rnd([2, 3, 4, 5, 6, 7, 8, 9]), b = rnd([1, 2, 3, 4, 5, 6, 7, 8, 9]), p = a * b, k = Math.random(), base = { subj: 'math', unit: U99, ref: U99, kind: '九九乘法表' };
+  /* 有選單元時，只在選到「乘法」單元才出九九乘法 */
+  var mu = uf ? uf.filter(function (u) { return /乘法/.test(u); })[0] : U99; if (!mu) return null;
+  var a = rnd([2, 3, 4, 5, 6, 7, 8, 9]), b = rnd([1, 2, 3, 4, 5, 6, 7, 8, 9]), p = a * b, k = Math.random(), base = { subj: 'math', unit: mu, ref: U99, kind: '九九乘法表' };
   function fill(q, ans, ex) { return Object.assign({ t: 'fill', q: q, answer: String(ans), alt: [], explain: ex, pts: 1, key: 'm99' + a + 'x' + b }, base); }
   if (k < 0.35) return fill(a + ' × ' + b + ' ＝ ？', p, a + ' × ' + b + ' ＝ ' + p + '。');
   if (k < 0.55) return fill(a + ' × （　） ＝ ' + p, b, a + ' × ' + b + ' ＝ ' + p + '，所以括號裡是 ' + b + '。');
