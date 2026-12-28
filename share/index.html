@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798460000"><script>(function(){var B="1798460000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798463600"><script>(function(){var B="1798463600";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -5617,10 +5617,15 @@ function initPads(root) {
     pad._undo = function () { strokes.pop(); wipe(); strokes.forEach(function (st) { dot(st.e, st.pts[0][0], st.pts[0][1]); for (var k = 1; k < st.pts.length; k++) seg(st.e, st.pts[k - 1], st.pts[k]); }); };
   });
 }
-function say(w) {
+function say(w, slow) {
   try {
     if (!('speechSynthesis' in window)) return toast('這台裝置沒有發音功能');
-    window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.8; window.speechSynthesis.speak(u);
+    var S = window.speechSynthesis; S.cancel();
+    /* 「Yes, I do. / No, I don't.」這種選項要分開念，不能併成一句 */
+    String(w).split(/\s*\/\s*/).forEach(function (part) {
+      part = part.trim(); if (!part) return;
+      var u = new SpeechSynthesisUtterance(part); u.lang = 'en-US'; u.rate = slow ? 0.55 : 0.8; S.speak(u);
+    });
   } catch (e) { toast('這台裝置沒有發音功能'); }
 }
 
@@ -5827,7 +5832,7 @@ function reviewHTML(q, i, g) {
   var h = '<div class="review pbody" style="gap:8px">';
   if (!q.self) h += '<p><b style="color:var(--' + (g.got === g.pts ? 'green' : 'red') + ')">' + (g.got === g.pts ? '答對了！' : g.rawGot > 0 ? '部分答對（' + g.rawGot + ' / ' + g.rawPts + '），要全部答對才得分' : '答錯了') + '</b>　<span class="small muted">你的答案：' + puncTxt(q, userText(q, PM.R[i])) + '</span></p>';
   if (q.self || PM.answers !== false) h += '<div class="modelbox"><p>' + (q.self ? '範例：' : '正確答案：') + '<b>' + puncTxt(q, q.answer) + '</b></p>' + (q.explain ? '<p class="small">' + esc(q.explain) + '</p>' : '') + '</div>';
-  if (q.t === 'oral') h += '<button class="btn say" data-act="say" data-w="' + esc(oralSpeakText(q.text)) + '">🔊 聽標準發音</button>';
+  if (q.t === 'oral') h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-self:center"><button class="btn say" data-act="say" data-w="' + esc(oralSpeakText(q.text)) + '">🔊 聽標準發音</button><button class="btn say" data-act="say" data-slow="1" data-w="' + esc(oralSpeakText(q.text)) + '">🐢 慢速播放</button></div>';
   if (q.self) h += '<div class="selfmark" id="sm' + i + '"><span>' + (q.t === 'oral' ? '家長聽完，評一評：' : '對照範例，自己評一評：') + '</span><button class="btn" data-act="selfm" data-i="' + i + '" data-v="1">○ ' + (q.t === 'oral' ? '念對了' : '寫對了') + '</button><button class="btn no" data-act="selfm" data-i="' + i + '" data-v="0">✕ 要再練習</button></div>';
   return h + '</div>';
 }
@@ -8664,7 +8669,7 @@ on(document, 'click', function (e) {
     case 'pm': var im = cardIndex(b), k = +b.dataset.k, at = PM.R[im].indexOf(k); if (at >= 0) PM.R[im].splice(at, 1); else PM.R[im].push(k); refreshCard(im); break;
     case 'pz': var iz = cardIndex(b); PM.R[iz][b.dataset.s] = b.dataset.v; refreshCard(iz); break;
     case 'pf': var iff = cardIndex(b); PM.R[iff][+b.dataset.b] = b.dataset.v; refreshCard(iff); break;
-    case 'say': say(b.dataset.w); break;
+    case 'say': say(b.dataset.w, b.dataset.slow === '1'); break;
     case 'padclear': var pd = b.closest('.padbox').querySelector('.pad'); if (pd && pd._clear) pd._clear(); break;
     case 'padundo': var pdu = b.closest('.padbox').querySelector('.pad'); if (pdu && pdu._undo) pdu._undo(); break;
     case 'paderase': var pde = b.closest('.padbox').querySelector('.pad'); if (pde) { pde._erase = !pde._erase; b.setAttribute('aria-pressed', pde._erase); pde.classList.toggle('erasing', pde._erase); } break;
