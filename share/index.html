@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798454760"><script>(function(){var B="1798454760";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798460000"><script>(function(){var B="1798460000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -4319,6 +4319,55 @@ var ENB3 = [
   B('eng', E[3], "grapes 是什麼水果？", ["葡萄", "藍莓", "蘋果"], "葡萄", "grapes 是葡萄。")
 ];
 ENB3.forEach(function (q, i) { q.id = 'enb3-' + i; });
+/* 英文 Unit 4 Do You Want Some Pizza?：依課本 p55–72 出題（原創句子，不抄課本對話） */
+var ENB4 = [
+  B('eng', E[4], "「果汁」的英文是哪一個？", ["juice", "milk", "tea"], "juice", "juice 是果汁，是飲料。"),
+  B('eng', E[4], "「白飯」的英文是哪一個？", ["rice", "pizza", "cake"], "rice", "rice 是飯、米飯，是食物。"),
+  B('eng', E[4], "哪一樣是飲料（drinks）？", ["tea", "pizza", "rice"], "tea", "tea 是茶，屬於飲料；pizza 和 rice 是食物。"),
+  B('eng', E[4], "哪一樣是食物（food），不是飲料？", ["ice cream", "milk", "water"], "ice cream", "ice cream 是冰淇淋，屬於食物；milk、water 是飲料。"),
+  B('eng', E[4], "「水」的英文是哪一個？", ["water", "watermelon", "juice"], "water", "water 是水；watermelon 是西瓜，不是水。"),
+  FL('eng', E[4], "「披薩」的英文怎麼寫？", "pizza", "pizza 的拼法是 p-i-z-z-a。"),
+  FL('eng', E[4], "「冰淇淋」的英文怎麼寫？（兩個字，中間要空一格）", "ice cream", "ice cream 是兩個字，中間要空一格。", ["icecream"]),
+  B('eng', E[4], "媽媽問你要不要吃點飯，英文要問：Do you want some ___?", ["rice", "juice", "cake"], "rice", "問要不要吃飯，要填 rice。"),
+  B('eng', E[4], "你很渴，想喝一些果汁，要說：", ["I want some juice.", "I want a juice cake.", "I am some juice."], "I want some juice.", "想要一些東西，用 I want some ...。"),
+  B('eng', E[4], "朋友問 Do you want some cake?，你想吃蛋糕，要回答：", ["Yes, I do.", "No, I don't.", "Yes, I am."], "Yes, I do.", "Do you want ...? 想要就說 Yes, I do."),
+  B('eng', E[4], "朋友問 Do you want some tea?，你不想喝茶，想喝水，要回答：", ["No, I don't. I want some water.", "Yes, I do. I want some water.", "No, I'm not. I want water."], "No, I don't. I want some water.", "不想要就說 No, I don't.，再說你想要什麼。"),
+  B('eng', E[4], "朋友問 Do you want some pizza?，你和朋友都想要，要回答：", ["Yes, we do.", "Yes, I do.", "No, we don't."], "Yes, we do.", "回答的人是你們兩個，要說 we。"),
+  B('eng', E[4], "朋友問 Do you want some milk?，你們都不想要，只想要蛋糕，要回答：", ["No, we don't. We want some cake.", "No, I don't. We want some cake.", "Yes, we do. We want some cake."], "No, we don't. We want some cake.", "不想要用 No，你們是 we，後面說想要的東西。"),
+  FL('eng', E[4], "Do you want some juice? — No, I don't. I want some ___.（填一種飲料，寫英文）", "tea", "不想喝果汁，可以改說想要茶 tea。"),
+  B('eng', E[4], "「some」的中文是哪一個？", ["一些", "一個", "這個"], "一些", "some 是「一些」，後面接想要的東西。"),
+  B('eng', E[4], "「想要」的英文是哪一個？", ["want", "like", "some"], "want", "want 是想要；like 是喜歡。"),
+  B('eng', E[4], "「喜歡」的英文是哪一個？", ["like", "want", "some"], "like", "like 是喜歡，want 是想要。"),
+  FL('eng', E[4], "Do you ___ hot dogs?（問對方喜不喜歡熱狗，填一個字）", "like", "問喜不喜歡，用 like。"),
+  B('eng', E[4], "下面哪一句的 some 用法正確？", ["Do you want some apples?", "Do you want an apples?", "Do you want apple some?"], "Do you want some apples?", "some 放在名詞前面，apples 是很多個，要加 s。"),
+  B('eng', E[4], "媽媽說：「我們想要一些熱狗。」英文要說：", ["We want some hot dogs.", "We want some hot dog.", "We want a hot dogs."], "We want some hot dogs.", "熱狗是很多個，hot dog 要加 s 變 hot dogs。"),
+  B('eng', E[4], "爸爸想要一些白飯，英文要說：", ["Dad wants some rice.", "Dad wants a rice.", "Dad want some rice."], "Dad wants some rice.", "說「爸爸」（第三人稱）要用 wants；rice 不能加 a。"),
+  FL('eng', E[4], "We want some ___.（很多顆蘋果，寫英文）", "apples", "蘋果是很多顆，要加 s 變 apples。"),
+  TF('eng', E[4], "Do you want some tea? 如果你想喝，可以回答 Yes, I do.", "對", "Do you want ...? 想要就說 Yes, I do."),
+  TF('eng', E[4], "We want some water. 這句的意思是「我們想要一些水」。", "對", "we 是我們，want some 是想要一些。"),
+  B('eng', E[4], "店員拿出好幾種口味，問你「Which one?」你指著最右邊那一個，要說：", ["That one.", "Me, too.", "Here you are."], "That one.", "指遠一點的那一個，說 That one.。"),
+  B('eng', E[4], "朋友說：「我喜歡故事書！」你也喜歡，要說：", ["Me, too.", "Which one?", "Here you are."], "Me, too.", "Me, too. 是「我也是」。"),
+  B('eng', E[4], "Which one? 是什麼意思？", ["哪一個？", "這些是什麼？", "你好嗎？"], "哪一個？", "Which one? 是問「哪一個？」。"),
+  B('eng', E[4], "「義大利式冰淇淋」的英文是哪一個？", ["gelato", "dondurma", "shaved ice"], "gelato", "gelato 是義大利式的冰淇淋。"),
+  B('eng', E[4], "dondurma 是哪一個國家的冰淇淋？", ["土耳其", "義大利", "日本"], "土耳其", "書上 dondurma 標示的是土耳其（Türkiye）。"),
+  B('eng', E[4], "臺灣的刨冰，英文是哪一個？", ["shaved ice", "gelato", "dondurma"], "shaved ice", "書上臺灣的刨冰寫作 shaved ice。"),
+  TF('eng', E[4], "書上 ice cream 的國家標示是美國（the USA）。", "對", "ice cream 的國家標示寫的是 the USA。"),
+  B('eng', E[4], "歌名「P-I-Z-Z-A」拼的是哪一個字？", ["pizza", "pasta", "potato"], "pizza", "把字母拼在一起就是 pizza（披薩）。"),
+  FL('eng', E[4], "歌曲裡，除了 pizza，還唱到哪一種麵？（寫英文）", "noodles", "noodles 是麵。"),
+  B('eng', E[4], "zip 的開頭字母是哪一個？", ["z", "s", "f"], "z", "zip 開頭的音是 z。"),
+  B('eng', E[4], "sip（啜飲）的開頭字母是哪一個？", ["s", "z", "v"], "s", "sip 開頭的音是 s。"),
+  B('eng', E[4], "「襪子」的英文是哪一個？", ["sock", "sack", "zit"], "sock", "sock 是襪子。"),
+  B('eng', E[4], "「大袋子」的英文是哪一個？", ["sack", "sock", "zip"], "sack", "sack 是袋子，sock 是襪子。"),
+  FL('eng', E[4], "Put the sock in the sack and ___ it up.（拉上拉鍊，填一個字）", "zip", "zip 是拉拉鍊的動作。"),
+  FL('eng', E[4], "__ip（啜飲）：請填入 s 開頭的字", "sip", "sip 是啜飲，開頭是 s。"),
+  TF('eng', E[4], "zit 和 sit 的開頭發音一樣。", "錯", "z 發有聲的 /z/，s 發 /s/，兩者不同。"),
+  B('eng', E[4], "buzz 的結尾發的是哪一個音？", ["z", "s", "f"], "z", "buzz 結尾是 zz，發 z 的音。"),
+  B('eng', E[4], "hot dog 變成很多個，英文要寫：", ["hot dogs", "hot dog", "hot doges"], "hot dogs", "hot dog 變很多個，字尾加 s。")
+];
+ENB4.forEach(function (q, i) { q.id = 'enb4-' + i; });
+/* 停用（保留不刪除）：英文 Unit 4 舊題用了 please、thank you、bread 等課本 Unit 4 沒教的內容，改用依課本出的 ENB4 */
+var RETIRED_E4 = {"你想要披薩，要怎麼有禮貌地回答？": 1, "你不想要，要怎麼有禮貌地拒絕？": 1, "I want some ___.": 1, "Do you want some cake? Yes, ___.（請寫 p 開頭的字）": 1, "Thank you. 要怎麼回答？": 1};
+BANK.forEach(function (q) { if (q.subj === 'eng' && q.unit === E[4] && RETIRED_E4[q.q]) q.retired = true; });
 /* 第3、4單元：依作業簿第 9–16、18、19 回的考點重新出題（原創，沒有用原題） */
 var SO3 = '第3單元 我的校園和家庭生活', SO4 = '第4單元 健康成長的快樂童年';
 var SOCB2 = [
@@ -5057,7 +5106,7 @@ BANK.forEach(function (q) { if (q.subj === 'eng' && RETIRED_Q[q.q]) q.retired = 
 /* 停用：自然單元1、2 的舊通用題和配對（有些內容課本沒教、用字和課本不同；保留不刪除），改用依課本考點重新出的 NATB */
 [SAMPLE_Q, BANK, SAMPLE_P, BANK_P].forEach(function (list) { list.forEach(function (q) { if (q.subj === 'nat' && (q.unit === U_N[0] || q.unit === U_N[1])) q.retired = true; }); });
 (function applyRemap() {
-  [SAMPLE_Q, BANK, SAMPLE_P, BANK_P, NATB, NATB_P, SOCB, SOCB_P, CHRV, MWB, MWB2, MWB3, MWB4, MWBR1, MWB5, MWB6, MWB7, MWB8, MWB9, MWBR2, CHW, CHW2, CHW3, CHW4, CHT8, CHT9, CHT10, CHTM3, CHT11, CHT12, CHTM4, ENB3, SOCB2, SOCB2_P].forEach(function (list) {
+  [SAMPLE_Q, BANK, SAMPLE_P, BANK_P, NATB, NATB_P, SOCB, SOCB_P, CHRV, MWB, MWB2, MWB3, MWB4, MWBR1, MWB5, MWB6, MWB7, MWB8, MWB9, MWBR2, CHW, CHW2, CHW3, CHW4, CHT8, CHT9, CHT10, CHTM3, CHT11, CHT12, CHTM4, ENB3, ENB4, SOCB2, SOCB2_P].forEach(function (list) {
     list.forEach(function (q) {
       if (RETIRED[q.unit]) { q.retired = true; return; }
       var n = remapU(q.unit);
@@ -8228,7 +8277,7 @@ function bankView() {
   var SUBS = [['chi', '國語'], ['eng', '英文'], ['math', '數學'], ['soc', '社會'], ['nat', '自然'], ['hea', '健康']];
   var ZC = { chi: 'bc-chi', eng: 'bc-eng', math: 'bc-mat', soc: 'bc-soc', nat: 'bc-nat', hea: 'bc-hea' };
   var TYPE = { choice: '選擇', fill: '填空', tf: '是非', num: '計算', build: '排句子', match: '連連看', multi: '勾選' };
-  var builtQ = SAMPLE_Q.concat(BANK, NATB, SOCB, CHRV, MWB, MWB2, MWB3, MWB4, MWBR1, MWB5, MWB6, MWB7, MWB8, MWB9, MWBR2, CHW, CHW2, CHW3, CHW4, CHT8, CHT9, CHT10, CHTM3, CHT11, CHT12, CHTM4, ENB3, SOCB2).filter(function (q) { return !q.retired; }), upQ = S.questions.filter(function (q) { return !q.retired; });
+  var builtQ = SAMPLE_Q.concat(BANK, NATB, SOCB, CHRV, MWB, MWB2, MWB3, MWB4, MWBR1, MWB5, MWB6, MWB7, MWB8, MWB9, MWBR2, CHW, CHW2, CHW3, CHW4, CHT8, CHT9, CHT10, CHTM3, CHT11, CHT12, CHTM4, ENB3, ENB4, SOCB2).filter(function (q) { return !q.retired; }), upQ = S.questions.filter(function (q) { return !q.retired; });
   var builtP = SAMPLE_P.concat(BANK_P, NATB_P, SOCB_P, SOCB2_P).filter(function (q) { return !q.retired; }), upP = S.pairs;
   function scope(subj) {
     if (SYL[subj]) return { mid: SYL[subj].mid.units, fin: SYL[subj].fin.units, all: SYL[subj].units };
