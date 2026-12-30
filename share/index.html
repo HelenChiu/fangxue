@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798640000"><script>(function(){var B="1798640000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798641000"><script>(function(){var B="1798641000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -5557,7 +5557,7 @@ function makeSet(subj, uf, keys, n) {
     var k = keys[i++ % keys.length], q = GEN[k] ? GEN[k](subj, uf) : null;
     if (!q) continue;
     var key = q.key || q.q; if (seen[key]) continue;
-    if (tries <= lim && rec[seenKey({ subj: q.subj || subj, key: key })]) continue; /* 前半段只收沒考過的 */
+    if (tries <= lim && !q.noHist && rec[seenKey({ subj: q.subj || subj, key: key })]) continue; /* 前半段只收沒考過的 */
     seen[key] = 1; out.push(q);
   }
   markSeen(out.map(function (q) { return { subj: q.subj || subj, key: q.key || q.q }; }));
@@ -7132,7 +7132,7 @@ var ORAL = {
     { u: 3, mk: function () { return "What are those? They're " + rnd(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']) + '.'; } },
     { u: 3, mk: function () { return 'Do you like ' + rnd(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']) + '? Yes, I do.'; } },
     { u: 3, mk: function () { var f = shuffle(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']).slice(0, 2); return 'Do you like ' + f[0] + "? No, I don't. I like " + f[1] + '.'; } },
-    { u: 3, mk: function () { return 'A: Here you are.　B: Yummy! How about you?'; } },
+    { u: 3, off: 1, mk: function () { return 'A: Here you are.　B: Yummy! How about you?'; } }, /* 停用（保留不刪除）：口試單把這兩句分開考 */
     { u: 3, mk: function () { return 'Here you are.'; } },
     { u: 3, mk: function () { return 'How about you?'; } },
     { u: 4, mk: function () { return 'Do you want some ' + rnd(OFOOD4) + '? Yes, I do.'; } },
@@ -7156,9 +7156,11 @@ var ORAL = {
 };
 function oralItems(uf, part) {
   if (isOff('oral')) return [];
+  /* 期末口試單範圍是 Unit 3＋Unit 4（課本 p.41–72）：選其中一個單元，口試就用整張口試單出題 */
+  if (uf && uf.length && (inU(uf, U_E[3]) || inU(uf, U_E[4]))) uf = uf.concat([U_E[3], U_E[4]]);
   var ok = function (u) { return inU(uf, U_E[u]); }, out = [];
   if (!part || part === 'w') ORAL.words.forEach(function (w) { if (ok(w[2])) out.push({ part: 'w', text: w[0], zh: w[1], ico: OICO[w[0]] || '', unit: U_E[w[2]] }); });
-  if (!part || part === 's') ORAL.sents.forEach(function (s, k) { if (ok(s.u)) { var t = s.mk(); out.push({ part: 's', text: t, unit: U_E[s.u], tid: 's' + k + '|' + (t.match(/some ([a-z ]+?)\?|like ([a-z ]+?)\?/) || ['']).slice(1).join('') }); } });
+  if (!part || part === 's') ORAL.sents.forEach(function (s, k) { if (!s.off && ok(s.u)) { var t = s.mk(); out.push({ part: 's', text: t, unit: U_E[s.u], tid: 's' + k }); } });
   if (!part || part === 'p') {
     if (ok(ORAL.phonU)) ORAL.phon.forEach(function (w) { out.push({ part: 'p', text: w, unit: U_E[ORAL.phonU] }); });
     if (ok(ORAL.chantU)) ORAL.chants.forEach(function (c) { out.push({ part: 'c', text: c, unit: U_E[ORAL.chantU] }); });
@@ -7175,9 +7177,10 @@ GEN.oral = function (subj, uf) {
   var pool = oralItems(uf || null, null); if (!pool.length) return null;
   /* 先平均選類別（單字／句子／發音單字／發音韻文），再抽題，避免句子題擠掉其他題型 */
   var by = {}; pool.forEach(function (x) { (by[x.part] = by[x.part] || []).push(x); });
-  var it = rnd(by[rnd(Object.keys(by))]);
+  var ks = Object.keys(by); if (by.s) ks = ks.concat(['s', 's']); /* 句子是口試主要考題，比重加倍 */
+  var it = rnd(by[rnd(ks)]);
   return { t: 'oral', subj: 'eng', unit: it.unit, ref: ORAL.ref, kind: '口試練習（' + OPART[it.part] + '）', q: '看著念出來：' + it.text, text: it.text, part: it.part, ico: it.ico || '', zh: it.zh || '', answer: it.text,
-    explain: it.part === 'w' ? it.text + ' 是「' + it.zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'or' + (it.tid || it.text) };
+    explain: it.part === 'w' ? it.text + ' 是「' + it.zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'or' + (it.tid || it.text), noHist: it.part === 's' };
 };
 
 /* ---------- 玩遊戲：口試練習 ---------- */
