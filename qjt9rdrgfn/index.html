@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798648000"><script>(function(){var B="1798648000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798650000"><script>(function(){var B="1798650000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -7171,7 +7171,7 @@ function oralItems(uf, part) {
   return out;
 }
 var OPART = { w: '單字', s: '句子', p: '發音單字', c: '發音韻文' };
-function oralSpeakText(t) { return t.replace(/\b[AB]:\s*/g, '').replace(/　/g, ' '); }
+function oralSpeakText(t) { return t.replace(/\((e?s)\)/g, '').replace(/\b[AB]:\s*/g, '').replace(/　/g, ' '); }
 function wordCount(items) { return items.reduce(function (n, it) { return n + it.text.replace(/\b[AB]:/g, '').split(/[\s　]+/).filter(Boolean).length; }, 0); }
 
 /* 出題器：線上測驗、紙本試卷共用 */
@@ -7224,16 +7224,17 @@ function ofinQ(part, text, zh, unit) {
 function ofinWord() { var w = rnd(OFIN.words), t = w[1] && Math.random() < 0.5 ? w[1] : w[0]; return ofinQ('w', t, w[2], OFIN.words.indexOf(w) < 9 ? U_E[3] : U_E[4]); }
 /* 一張 50 題的期末口試卷：照口試單的順序（單字 → 句子 → 發音），每一大題裡隨機排；12 種句型至少各一次，所有題目都不重複 */
 function ofinSet() {
-  var nw = ri(14, 19), np = ri(8, 12), nc = ri(2, 4), ns = 50 - nw - np - nc, seen = {}, out = [];
-  function add(q) { if (seen[q.text]) return false; seen[q.text] = 1; out.push(q); return true; }
-  shuffle(OFIN.words).slice(0, nw).forEach(function (w) { var t = w[1] && Math.random() < 0.5 ? w[1] : w[0]; add(ofinQ('w', t, w[2], OFIN.words.indexOf(w) < 9 ? U_E[3] : U_E[4])); });
-  var ss = [];
-  shuffle(OFIN.sents.map(function (f, k) { return k; })).forEach(function (k) { var t = OFIN.sents[k](); seen[t] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); });
-  for (var tries = 0; ss.length < ns && tries < 500; tries++) { var k = ri(0, 7), t = OFIN.sents[k](); if (!seen[t]) { seen[t] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); } }
-  out = out.concat(shuffle(ss));
-  shuffle(OFIN.phon).slice(0, np).forEach(function (w) { add(ofinQ('p', w, '', U_E[4])); });
-  shuffle(OFIN.chants).slice(0, nc).forEach(function (c) { add(ofinQ('c', c, '', U_E[4])); });
-  return out;
+  /* 依練習卷：第一大題單字 19 個、第三大題發音單字 12 個和韻文 2 句全部都出（順序打亂）；剩下的題數從第二大題隨機抽（12 種句型至少各一次，底線字會換） */
+  var out = [], seen = {}, sl = ['apple(s)', 'banana(s)', 'orange(s)', 'watermelon(s)', 'hamburger(s)', 'hot dog(s)', 'sandwich(es)'];
+  shuffle(OFIN.words.map(function (w, k) { return k; })).forEach(function (k) { var w = OFIN.words[k]; out.push(ofinQ('w', k < 7 ? sl[k] : w[0], w[2], k < 9 ? U_E[3] : U_E[4])); });
+  var ph = shuffle(OFIN.phon).map(function (w) { return ofinQ('p', w, '', U_E[4]); }), ch = shuffle(OFIN.chants.slice(0, 2)).map(function (c) { return ofinQ('c', c, '', U_E[4]); });
+  var ns = 50 - out.length - ph.length - ch.length, ss = [];
+  /* 底線字盡量不重複：同一張卷，第一個底線字用過的就換別的 */
+  var used = {}, fw = function (t) { var m = t.match(/(?:They're|like|some) ([a-z ]+?)[?.]/); return m ? m[1] : ''; };
+  function take(k, force) { for (var a = 0; a < 40; a++) { var t = OFIN.sents[k](), w = fw(t); if (!seen[t] && (force || !w || !used[w])) { seen[t] = 1; if (w) used[w] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); return true; } } return false; }
+  shuffle(OFIN.sents.map(function (f, k) { return k; })).forEach(function (k) { take(k) || take(k, true); });
+  for (var tries = 0; ss.length < ns && tries < 200; tries++) take(ri(0, 7), tries > 150);
+  return out.concat(shuffle(ss).slice(0, ns), ph, ch);
 }
 /* 和其他題型混著出時，一次抽一題 */
 GEN.oralfin = function () { var r = Math.random(), q;
@@ -8464,7 +8465,7 @@ function SHX() { return view === 'subject' && ST.tab === 'oralx' ? OX : SH; }
 function ofinPage(qs) {
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;'; document.body.appendChild(host);
   var n = 0, by = { w: [], s: [], p: [], c: [] }; qs.forEach(function (q) { by[q.part].push(q); });
-  function cell(q, cols) { n++; return '<td style="border:1px solid #999;padding:5px 6px;width:' + Math.floor(100 / cols) + '%"><span style="color:#888;font-size:.8em">' + n + '.</span> ' + esc(q.text) + '</td>'; }
+  function cell(q, cols) { n++; return '<td style="border:1px solid #999;padding:5px 6px;white-space:nowrap;width:' + Math.floor(100 / cols) + '%"><span style="color:#888;font-size:.8em">' + n + '.</span> ' + esc(q.text) + '</td>'; }
   function grid(list, cols) { var h = '<table style="border-collapse:collapse;width:100%;margin:4px 0 10px">'; for (var i = 0; i < list.length; i += cols) { h += '<tr>'; for (var j = 0; j < cols; j++) h += list[i + j] ? cell(list[i + j], cols) : '<td style="border:1px solid #999"></td>'; h += '</tr>'; } return h + '</table>'; }
   function lines(list) { return '<div style="margin:2px 0 10px">' + list.map(function (q) { n++; return '<p style="margin:0 0 3px;padding-left:2.2em;text-indent:-2.2em"><span style="display:inline-block;width:2.2em;text-indent:0;color:#555">' + n + '.</span>' + esc(q.text) + '</p>'; }).join('') + '</div>'; }
   var hd = function (t) { return '<p style="margin:6px 0 2px;font-weight:700">' + t + '</p>'; };
@@ -8482,11 +8483,9 @@ function ofinPage(qs) {
 }
 function buildOralX() { OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); render(); fitSheets(); }
 function oralxBody() {
-  var out = '<section class="cpanel"><p class="clbl">期末口試測驗</p>' +
-    '<p class="small">照老師給的「三年級上學期英語科期末評量口試練習卷」（課本 p.41–72）隨機出 50 題，排在一張 A4：</p>' +
-    '<p class="small">第一大題單字、第二大題念出句子（畫底線的字會隨機換，換完一樣是正確的句子）、第三大題發音單字和韻文。</p>' +
-    '<p class="small">正式口試：先預讀 2 分鐘，40 秒內念完。</p></section>' +
-    '<button class="gobtn" data-act="oxgo">' + (OX.pages ? '再出一張新口試單' : '出一張口試單') + '</button>';
+  if (!OX.pages) { OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); } /* 一進來就直接出一張 */
+  var out = '<section class="cpanel"><p class="small" style="margin:0">先預讀 2 分鐘，40 秒內念完，共 50 個字。</p></section>' +
+    '<button class="gobtn" data-act="oxgo">' + '再出一張新口試單' + '</button>';
   if (OX.pages) {
     var dis = OX.busy ? ' disabled' : '';
     out += '<section class="cpanel"><p class="clbl">預覽（1 頁）</p><div class="row"><button class="btn primary" data-act="shpdf"' + dis + '>' + (OX.busy === 'pdf' ? '製作中…' : '下載 PDF') + '</button>' +
