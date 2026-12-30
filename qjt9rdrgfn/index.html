@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798637000"><script>(function(){var B="1798637000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798640000"><script>(function(){var B="1798640000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -7110,6 +7110,7 @@ var OICO = (function () {
     thirsty: S(face('<circle cx="16" cy="21" r="1.5" fill="currentColor"/><circle cx="28" cy="21" r="1.5" fill="currentColor"/><path d="M16 29h12M20 29q2 5 4 0"/>', 22) + '<path d="M42 16h14l-2 24h-10zM43 24h12M49 6q-4 5 0 7 4-2 0-7z"/>')
   };
 })();
+var OFOOD4 = ['juice', 'milk', 'tea', 'water', 'cake', 'ice cream', 'pizza', 'rice'];
 var ORAL = {
   /* 第一大題：單字 [單字, 中文, 單元編號] */
   words: [['sixteen', '16', 0], ['seventeen', '17', 0], ['eighteen', '18', 0], ['nineteen', '19', 0], ['twenty', '20', 0],
@@ -7129,12 +7130,17 @@ var ORAL = {
     { u: 2, mk: function () { return 'A: Watch out!　B: Are you OK?'; } },
     { u: 3, mk: function () { return "What are these? They're " + rnd(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']) + '.'; } },
     { u: 3, mk: function () { return "What are those? They're " + rnd(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']) + '.'; } },
-    { u: 3, mk: function () { var f = shuffle(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']).slice(0, 2); return 'Do you like ' + f[0] + "? Yes, I do. / No, I don't. I like " + f[1] + '.'; } },
+    { u: 3, mk: function () { return 'Do you like ' + rnd(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']) + '? Yes, I do.'; } },
+    { u: 3, mk: function () { var f = shuffle(['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches']).slice(0, 2); return 'Do you like ' + f[0] + "? No, I don't. I like " + f[1] + '.'; } },
     { u: 3, mk: function () { return 'A: Here you are.　B: Yummy! How about you?'; } },
-    { u: 4, mk: function () { var f = shuffle(['juice', 'milk', 'tea', 'water', 'cake', 'ice cream', 'pizza', 'rice']).slice(0, 2); return 'Do you want some ' + f[0] + "? Yes, I do. / No, I don't. I want some " + f[1] + '.'; } },
-    { u: 4, mk: function () { var f = shuffle(['juice', 'milk', 'tea', 'water', 'cake', 'ice cream', 'pizza', 'rice']).slice(0, 2); return 'Do you want some ' + f[0] + "? Yes, we do. / No, we don't. We want some " + f[1] + '.'; } },
-    { u: 3, mk: function () { return 'Which one? This one. / That one.'; } },
-    { u: 3, mk: function () { return 'Me, too.'; } }
+    { u: 3, mk: function () { return 'Here you are.'; } },
+    { u: 3, mk: function () { return 'How about you?'; } },
+    { u: 4, mk: function () { return 'Do you want some ' + rnd(OFOOD4) + '? Yes, I do.'; } },
+    { u: 4, mk: function () { var f = shuffle(OFOOD4).slice(0, 2); return 'Do you want some ' + f[0] + "? No, I don't. I want some " + f[1] + '.'; } },
+    { u: 4, mk: function () { return 'Do you want some ' + rnd(OFOOD4) + '? Yes, we do.'; } },
+    { u: 4, mk: function () { var f = shuffle(OFOOD4).slice(0, 2); return 'Do you want some ' + f[0] + "? No, we don't. We want some " + f[1] + '.'; } },
+    { u: 4, mk: function () { return 'Which one? ' + rnd(['This one.', 'That one.']); } },
+    { u: 4, mk: function () { return 'Me, too.'; } }
   ],
   /* 第三大題：發音單字與韻文 */
   phon: ['big', 'pig', 'Ben', 'pen', 'box', 'pat', 'dot', 'tot', 'duck', 'tuck', 'dig', 'ten', 'gap', 'cap', 'gut', 'cut', 'gum', 'cop'],
@@ -7152,7 +7158,7 @@ function oralItems(uf, part) {
   if (isOff('oral')) return [];
   var ok = function (u) { return inU(uf, U_E[u]); }, out = [];
   if (!part || part === 'w') ORAL.words.forEach(function (w) { if (ok(w[2])) out.push({ part: 'w', text: w[0], zh: w[1], ico: OICO[w[0]] || '', unit: U_E[w[2]] }); });
-  if (!part || part === 's') ORAL.sents.forEach(function (s) { if (ok(s.u)) out.push({ part: 's', text: s.mk(), unit: U_E[s.u] }); });
+  if (!part || part === 's') ORAL.sents.forEach(function (s, k) { if (ok(s.u)) { var t = s.mk(); out.push({ part: 's', text: t, unit: U_E[s.u], tid: 's' + k + '|' + (t.match(/some ([a-z ]+?)\?|like ([a-z ]+?)\?/) || ['']).slice(1).join('') }); } });
   if (!part || part === 'p') {
     if (ok(ORAL.phonU)) ORAL.phon.forEach(function (w) { out.push({ part: 'p', text: w, unit: U_E[ORAL.phonU] }); });
     if (ok(ORAL.chantU)) ORAL.chants.forEach(function (c) { out.push({ part: 'c', text: c, unit: U_E[ORAL.chantU] }); });
@@ -7167,9 +7173,11 @@ function wordCount(items) { return items.reduce(function (n, it) { return n + it
 /* 出題器：線上測驗、紙本試卷共用 */
 GEN.oral = function (subj, uf) {
   var pool = oralItems(uf || null, null); if (!pool.length) return null;
-  var it = rnd(pool);
+  /* 先平均選類別（單字／句子／發音單字／發音韻文），再抽題，避免句子題擠掉其他題型 */
+  var by = {}; pool.forEach(function (x) { (by[x.part] = by[x.part] || []).push(x); });
+  var it = rnd(by[rnd(Object.keys(by))]);
   return { t: 'oral', subj: 'eng', unit: it.unit, ref: ORAL.ref, kind: '口試練習（' + OPART[it.part] + '）', q: '看著念出來：' + it.text, text: it.text, part: it.part, ico: it.ico || '', zh: it.zh || '', answer: it.text,
-    explain: it.part === 'w' ? it.text + ' 是「' + it.zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'or' + it.text };
+    explain: it.part === 'w' ? it.text + ' 是「' + it.zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'or' + (it.tid || it.text) };
 };
 
 /* ---------- 玩遊戲：口試練習 ---------- */
