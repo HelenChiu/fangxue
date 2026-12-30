@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798654600"><script>(function(){var B="1798654600";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798654800"><script>(function(){var B="1798654800";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -285,7 +285,8 @@ textarea.wr { min-height: 84px; font-size: 20px; }
 .sheetwrap { overflow: hidden; border: 2px solid var(--line); border-radius: 12px; background: #8a9a93; padding: 10px; }
 .sheetwrap .scaler { transform-origin: top left; }
 .sheetwrap.oxfit { padding: 0; } .sheetwrap.oxfit .a4 { margin: 0; } /* 期末口試測驗：A4 放大到跟框同寬 */
-.oxtimer { margin-left: auto; min-width: 7.5em; font-variant-numeric: tabular-nums; } .oxtimer.run { background: #FFD66B; color: #1a1a1a; border-color: #FFD66B; } .oxtimer.end { background: #FF8A8A; color: #1a1a1a; border-color: #FF8A8A; }
+.oxnew { margin-left: auto; } /* 換一張口試單 + 計時器靠右 */
+.oxtimer { min-width: 7.5em; font-variant-numeric: tabular-nums; } .oxtimer.run { background: #FFD66B; color: #1a1a1a; border-color: #FFD66B; } .oxtimer.end { background: #FF8A8A; color: #1a1a1a; border-color: #FF8A8A; }
 .a4 { width: 794px; height: 1123px; background: #fff; color: #111; padding: 48px 56px; position: relative; overflow: hidden; margin: 0 0 14px 0; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; line-height: 1.6; box-sizing: border-box; }
 .a4 * { box-sizing: border-box; }
 .a4 h1 { font-size: 24px; text-align: center; margin: 0 0 4px; font-family: inherit; font-weight: 700; }
@@ -8508,10 +8509,10 @@ function oralxBody() {
   if (OX.pages) {
     var dis = OX.busy ? ' disabled' : '';
     out += '<section class="cpanel"><p class="clbl">預覽（1 頁）</p><div class="row"><button class="btn primary" data-act="shpdf"' + dis + '>' + (OX.busy === 'pdf' ? '製作中…' : '下載 PDF') + '</button>' +
-      '<button class="btn" data-act="shpng" data-i="0"' + dis + '>PNG</button><button class="btn ghost" data-act="shprint">列印</button>' + oxTimerBtn() + '</div>' +
+      '<button class="btn" data-act="shpng" data-i="0"' + dis + '>PNG</button><button class="btn ghost" data-act="shprint">列印</button><button class="btn oxnew" data-act="oxgo">🔄 換一張口試單</button>' + oxTimerBtn() + '</div>' +
       '<div class="sheetwrap oxfit"><div class="scaler">' + OX.pages.join('') + '</div></div></section>';
   }
-  return out + '<button class="gobtn" data-act="oxgo">再出一張新口試單</button>'; /* 按鈕放最下面 */
+  return out;
 }
 
 /* 玩遊戲的題型勾選（選項之後再挑；目前遊戲仍只用基礎題） */
