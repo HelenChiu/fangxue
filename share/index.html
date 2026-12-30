@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798652600"><script>(function(){var B="1798652600";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798653600"><script>(function(){var B="1798653600";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -7226,8 +7226,8 @@ function ofinWord() { var w = rnd(OFIN.words), t = w[1] && Math.random() < 0.5 ?
 function ofinSet() {
   /* 依練習卷：第一大題單字 19 個、第三大題發音單字 12 個和韻文 2 句全部都出（順序打亂）；剩下的題數從第二大題隨機抽 5～6 種不同句型（底線字會換） */
   var out = [], seen = {}, sl = ['apple(s)', 'banana(s)', 'orange(s)', 'watermelon(s)', 'hamburger(s)', 'hot dog(s)', 'sandwich(es)'];
-  shuffle(OFIN.words.map(function (w, k) { return k; })).forEach(function (k) { var w = OFIN.words[k]; out.push(ofinQ('w', k < 7 ? sl[k] : w[0], w[2], k < 9 ? U_E[3] : U_E[4])); });
-  var ph = shuffle(OFIN.phon).map(function (w) { return ofinQ('p', w, '', U_E[4]); }), ch = shuffle(OFIN.chants.slice(0, 2)).map(function (c) { return ofinQ('c', c, '', U_E[4]); });
+  shuffle(OFIN.words.map(function (w, k) { return k; })).slice(0, Math.round(OFIN.words.length * 2 / 3)).forEach(function (k) { var w = OFIN.words[k]; out.push(ofinQ('w', k < 7 ? sl[k] : w[0], w[2], k < 9 ? U_E[3] : U_E[4])); });
+  var ph = shuffle(OFIN.phon).slice(0, Math.round(OFIN.phon.length * 2 / 3)).map(function (w) { return ofinQ('p', w, '', U_E[4]); }), ch = shuffle(OFIN.chants.slice(0, 2)).map(function (c) { return ofinQ('c', c, '', U_E[4]); });
   var ns = ri(5, 6), ss = []; /* 第二大題只出 5～6 句，太多念不完 */
   /* 底線字盡量不重複：同一張卷，第一個底線字用過的就換別的 */
   var used = {}, fw = function (t) { var m = t.match(/(?:They're|like|some) ([a-z ]+?)[?.]/); return m ? m[1] : ''; };
