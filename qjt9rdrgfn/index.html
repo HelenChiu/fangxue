@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798654000"><script>(function(){var B="1798654000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798654600"><script>(function(){var B="1798654600";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -8465,22 +8465,28 @@ var OX = { pages: null, busy: '', qs: null };
 function SHX() { return view === 'subject' && ST.tab === 'oralx' ? OX : SH; }
 function ofinPage(qs) {
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;'; document.body.appendChild(host);
-  var n = 0, by = { w: [], s: [], p: [], c: [] }; qs.forEach(function (q) { by[q.part].push(q); });
-  function cell(q, cols) { n++; return '<td style="border:1px solid #999;padding:5px 6px;white-space:nowrap;width:' + Math.floor(100 / cols) + '%"><span style="color:#888;font-size:.8em">' + n + '.</span> ' + esc(q.text) + '</td>'; }
-  function grid(list, cols) { var h = '<table style="border-collapse:collapse;width:100%;margin:4px 0 10px">'; for (var i = 0; i < list.length; i += cols) { h += '<tr>'; for (var j = 0; j < cols; j++) h += list[i + j] ? cell(list[i + j], cols) : '<td style="border:1px solid #999"></td>'; h += '</tr>'; } return h + '</table>'; }
-  function lines(list) { return '<div style="margin:2px 0 10px">' + list.map(function (q) { n++; return '<p style="margin:0 0 3px;padding-left:2.2em;text-indent:-2.2em"><span style="display:inline-block;width:2.2em;text-indent:0;color:#555">' + n + '.</span>' + esc(q.text) + '</p>'; }).join('') + '</div>'; }
-  var hd = function (t) { return '<p style="margin:6px 0 2px;font-weight:700">' + t + '</p>'; };
-  var html = '<div class="a4"><div class="ofz" style="font-size:16px;line-height:1.45">' +
-    '<h1 style="font-size:22px;margin:0 0 6px;text-align:center">三年級上學期英語科期末評量　口試練習卷</h1>' +
-    '<p style="margin:0 0 4px;font-size:.85em">範圍：課本 p.41～p.72　　姓名：＿＿＿＿＿＿　日期：＿＿＿＿＿＿　念對：＿＿＿／' + qs.length + '</p>' +
-    '<p style="margin:0 0 8px;font-size:.8em;color:#555">✪ 先預讀 2 分鐘，再在 40 秒內念完。家長聽的時候，把念錯的題號圈起來。</p>' +
-    hd('第一大題：單字') + grid(by.w, 5) +
-    hd('第二大題：念出句子（畫底線的部分可能會換成其他單字）') + lines(by.s) +
-    hd('第三大題：發音韻文') + grid(by.p, 6) + lines(by.c) + '</div></div>';
-  host.innerHTML = html;
-  var pg = host.querySelector('.a4'), z = host.querySelector('.ofz'), fs = 16;
-  while (pg.scrollHeight > pg.clientHeight + 1 && fs > 10) { fs -= 0.5; z.style.fontSize = fs + 'px'; }
-  var out = pg.outerHTML; document.body.removeChild(host); return [out];
+  var by = { w: [], s: [], p: [], c: [] }; qs.forEach(function (q) { by[q.part].push(q); });
+  /* g = 間距倍數：先排一次，再把行距、格子高度、大題間距逐步拉開，直到剛好填滿一張 A4（底部不會空一大塊） */
+  function build(g, fs) {
+    var n = 0, px = function (v) { return (v * g).toFixed(1) + 'px'; }, lh = Math.min(2, 1.45 + 0.2 * (g - 1)).toFixed(2);
+    function cell(q, cols) { n++; return '<td style="border:1px solid #999;padding:' + px(5) + ' 6px;white-space:nowrap;width:' + Math.floor(100 / cols) + '%"><span style="color:#888;font-size:.8em">' + n + '.</span> ' + esc(q.text) + '</td>'; }
+    function grid(list, cols) { var h = '<table style="border-collapse:collapse;width:100%;margin:' + px(4) + ' 0 ' + px(10) + '">'; for (var i = 0; i < list.length; i += cols) { h += '<tr>'; for (var j = 0; j < cols; j++) h += list[i + j] ? cell(list[i + j], cols) : '<td style="border:1px solid #999"></td>'; h += '</tr>'; } return h + '</table>'; }
+    function lines(list) { return '<div style="margin:' + px(2) + ' 0 ' + px(10) + '">' + list.map(function (q) { n++; return '<p style="margin:0 0 ' + px(3) + ';padding-left:2.2em;text-indent:-2.2em"><span style="display:inline-block;width:2.2em;text-indent:0;color:#555">' + n + '.</span>' + esc(q.text) + '</p>'; }).join('') + '</div>'; }
+    var hd = function (t) { return '<p style="margin:' + px(6) + ' 0 ' + px(2) + ';font-weight:700">' + t + '</p>'; };
+    return '<div class="a4"><div class="ofz" style="font-size:' + fs + 'px;line-height:' + lh + '">' +
+      '<h1 style="font-size:22px;margin:0 0 ' + px(6) + ';text-align:center">三年級上學期英語科期末評量　口試練習卷</h1>' +
+      '<p style="margin:0 0 ' + px(4) + ';font-size:.85em">範圍：課本 p.41～p.72　　姓名：＿＿＿＿＿＿　日期：＿＿＿＿＿＿　念對：＿＿＿／' + qs.length + '</p>' +
+      '<p style="margin:0 0 ' + px(8) + ';font-size:.8em;color:#555">✪ 先預讀 2 分鐘，再在 40 秒內念完。家長聽的時候，把念錯的題號圈起來。</p>' +
+      hd('第一大題：單字') + grid(by.w, 5) +
+      hd('第二大題：念出句子（畫底線的部分可能會換成其他單字）') + lines(by.s) +
+      hd('第三大題：發音韻文') + grid(by.p, 6) + lines(by.c) + '</div></div>';
+  }
+  function fits(g, fs) { host.innerHTML = build(g, fs); var pg = host.querySelector('.a4'); return pg.scrollHeight <= pg.clientHeight + 1; }
+  var fs = 16, g = 1;
+  while (!fits(1, fs) && fs > 10) fs -= 0.5; /* 太多字：先縮字 */
+  while (g < 5 && fits(g + 0.1, fs)) g += 0.1; /* 有空位：把間距拉開 */
+  host.innerHTML = build(g, fs);
+  var out = host.querySelector('.a4').outerHTML; document.body.removeChild(host); return [out];
 }
 /* 40 秒計時器：按下去才開始；計時中再按 = 停下來重來；時間到會響一聲 */
 var OXT = { left: 40, id: 0, st: '' };
