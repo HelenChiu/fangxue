@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798650000"><script>(function(){var B="1798650000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798651000"><script>(function(){var B="1798651000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -7224,17 +7224,16 @@ function ofinQ(part, text, zh, unit) {
 function ofinWord() { var w = rnd(OFIN.words), t = w[1] && Math.random() < 0.5 ? w[1] : w[0]; return ofinQ('w', t, w[2], OFIN.words.indexOf(w) < 9 ? U_E[3] : U_E[4]); }
 /* 一張 50 題的期末口試卷：照口試單的順序（單字 → 句子 → 發音），每一大題裡隨機排；12 種句型至少各一次，所有題目都不重複 */
 function ofinSet() {
-  /* 依練習卷：第一大題單字 19 個、第三大題發音單字 12 個和韻文 2 句全部都出（順序打亂）；剩下的題數從第二大題隨機抽（12 種句型至少各一次，底線字會換） */
+  /* 依練習卷：第一大題單字 19 個、第三大題發音單字 12 個和韻文 2 句全部都出（順序打亂）；剩下的題數從第二大題隨機抽 5～6 種不同句型（底線字會換） */
   var out = [], seen = {}, sl = ['apple(s)', 'banana(s)', 'orange(s)', 'watermelon(s)', 'hamburger(s)', 'hot dog(s)', 'sandwich(es)'];
   shuffle(OFIN.words.map(function (w, k) { return k; })).forEach(function (k) { var w = OFIN.words[k]; out.push(ofinQ('w', k < 7 ? sl[k] : w[0], w[2], k < 9 ? U_E[3] : U_E[4])); });
   var ph = shuffle(OFIN.phon).map(function (w) { return ofinQ('p', w, '', U_E[4]); }), ch = shuffle(OFIN.chants.slice(0, 2)).map(function (c) { return ofinQ('c', c, '', U_E[4]); });
-  var ns = 50 - out.length - ph.length - ch.length, ss = [];
+  var ns = ri(5, 6), ss = []; /* 第二大題只出 5～6 句，太多念不完 */
   /* 底線字盡量不重複：同一張卷，第一個底線字用過的就換別的 */
   var used = {}, fw = function (t) { var m = t.match(/(?:They're|like|some) ([a-z ]+?)[?.]/); return m ? m[1] : ''; };
   function take(k, force) { for (var a = 0; a < 40; a++) { var t = OFIN.sents[k](), w = fw(t); if (!seen[t] && (force || !w || !used[w])) { seen[t] = 1; if (w) used[w] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); return true; } } return false; }
-  shuffle(OFIN.sents.map(function (f, k) { return k; })).forEach(function (k) { take(k) || take(k, true); });
-  for (var tries = 0; ss.length < ns && tries < 200; tries++) take(ri(0, 7), tries > 150);
-  return out.concat(shuffle(ss).slice(0, ns), ph, ch);
+  shuffle(OFIN.sents.map(function (f, k) { return k; })).slice(0, ns).forEach(function (k) { take(k) || take(k, true); }); /* 每句都是不同句型 */
+  return out.concat(ss, ph, ch);
 }
 /* 和其他題型混著出時，一次抽一題 */
 GEN.oralfin = function () { var r = Math.random(), q;
@@ -8484,7 +8483,7 @@ function ofinPage(qs) {
 function buildOralX() { OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); render(); fitSheets(); }
 function oralxBody() {
   if (!OX.pages) { OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); } /* 一進來就直接出一張 */
-  var out = '<section class="cpanel"><p class="small" style="margin:0">先預讀 2 分鐘，40 秒內念完，共 50 個字。</p></section>' +
+  var out = '<section class="cpanel"><p class="small" style="margin:0">先預讀 2 分鐘，40 秒內念完，共 ' + OX.qs.length + ' 題。</p></section>' +
     '<button class="gobtn" data-act="oxgo">' + '再出一張新口試單' + '</button>';
   if (OX.pages) {
     var dis = OX.busy ? ' disabled' : '';
