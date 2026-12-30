@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798641000"><script>(function(){var B="1798641000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798644000"><script>(function(){var B="1798644000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -5542,7 +5542,7 @@ var GEN = {
 };
 var TYPES = {
   chi: [['base', '基礎題'], ['radical', '考部首'], ['phrase', '短語練習'], ['sentence', '句型練習'], ['rhet', '修辭'], ['idiom', '成語應用'], ['zy2', '字音字型'], ['punct', '標點符號應用'], ['flower', '生字花'], ['zifill', '生字填寫'], ['tian', '生字田字格']],
-  eng: [['base', '基礎題'], ['four', '四線格書寫'], ['picword', '看圖選字'], ['lw', 'Listen and write'], ['rc', 'Read and Choose'], ['lrw', 'Look, read, and write'], ['oral', '口試練習']],
+  eng: [['base', '基礎題'], ['four', '四線格書寫'], ['picword', '看圖選字'], ['lw', 'Listen and write'], ['rc', 'Read and Choose'], ['lrw', 'Look, read, and write'], ['oralfin', '期末口試測驗']], /* 'oral'（口試練習）先隱藏，保留不刪除 */
   math: [['base', '基礎題'], ['mchoice', '選擇題'], ['mfill', '填充題'], ['mcalc', '做做看 / 算算看'], ['mtf', '勾選題 / 是非題'], ['mapp', '應用題（素養/綜合題）'], ['madv', '進階挑戰題'], ['mvert', '直式算式'], ['mvfill', '直式算法填空'], ['m99', '九九乘法表']], nat: [['base', '基礎題'], ['ntf', '是非題'], ['nch', '選擇題'], ['nmatch', '連連看'], ['nfill', '選填題'], ['nck', '勾選題'], ['npic', '圖文題'], ['nread', '閱讀題型']], soc: [['base', '基礎題'], ['stf', '是非題'], ['sch', '選擇題'], ['sfill', '填充題'], ['sread', '閱讀素養題'], ['sck', '勾選題']], hea: [['base', '基礎題'], ['hsit', '情境素養'], ['hshort', '簡答題'], ['hmatch', '連連看'], ['hch', '選擇題']]
 };
 var EXSPEC = {
@@ -6172,7 +6172,7 @@ function paginate(qs, title, scope, withAns) {
 }
 function buildSheet() {
   var uf = SH.unit.length ? SH.unit.slice() : null, keys = sheetTypes(SH.subj);
-  var qs = makeSet(SH.subj, uf, keys, SH.n);
+  var qs = ofinOnly(keys) ? ofinSet() : makeSet(SH.subj, uf, keys, SH.n);
   if (!qs.length) { toast('這個範圍題目不夠，請換單元或題型'); return; }
   SH.qs = qs;
   SH.pages = paginate(qs, SUBJ[SH.subj].name + '評量卷', '範圍：' + (SH.unit.join(' • ') || '全部') + '　共 ' + qs.length + ' 題', SH.answers);
@@ -6484,6 +6484,8 @@ function czOn(subj, k) { var v = CZ.types[subj + k]; if (v === undefined && k ==
 function startClass() {
   var uf = CZ.unit.length ? CZ.unit.slice() : null, keys = TYPES[CZ.subj].map(function (t) { return t[0]; }).filter(function (k) { return czOn(CZ.subj, k); });
   if (!keys.length) { toast('請至少選一種題型'); return; }
+  if (ofinOnly(keys)) { var oq = ofinSet(); startPaper({ kind: 'class', answers: CZ.answers !== false, title: '英文期末口試測驗', subj: 'eng', qs: oq, back: 'class',
+    introHTML: introHTML([['範圍', '三年級上學期英語科期末評量口試練習卷（課本 p.41–72）'], ['題數', oq.length + ' 題（固定 50 題，不看上面選的題數）'], ['題目', '第一大題單字、第二大題念出句子（畫底線的字會換）、第三大題發音單字和韻文']].concat(howRows(oq)), '本次考試說明') }); return; }
   var qs = makeSet(CZ.subj, uf, keys, CZ.n);
   if (qs.length < 3) { toast('這個範圍的題目太少了，請換單元或題型'); return; }
   startPaper({ kind: 'class', answers: CZ.answers !== false, title: sname(CZ.subj) + '線上測驗', subj: CZ.subj, qs: qs, back: 'class',
@@ -7182,6 +7184,65 @@ GEN.oral = function (subj, uf) {
   return { t: 'oral', subj: 'eng', unit: it.unit, ref: ORAL.ref, kind: '口試練習（' + OPART[it.part] + '）', q: '看著念出來：' + it.text, text: it.text, part: it.part, ico: it.ico || '', zh: it.zh || '', answer: it.text,
     explain: it.part === 'w' ? it.text + ' 是「' + it.zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'or' + (it.tid || it.text), noHist: it.part === 's' };
 };
+
+/* ---------- 期末口試測驗：照「三年級上學期英語科期末評量口試練習卷」（課本 p.41–72）隨機出 50 題 ---------- */
+var OFIN = {
+  /* 第一大題：單字 [單數, 複數(沒有就空白), 中文] */
+  words: [['apple', 'apples', '蘋果'], ['banana', 'bananas', '香蕉'], ['orange', 'oranges', '柳橙'], ['watermelon', 'watermelons', '西瓜'], ['hamburger', 'hamburgers', '漢堡'], ['hot dog', 'hot dogs', '熱狗'], ['sandwich', 'sandwiches', '三明治'],
+    ['these', '', '這些'], ['those', '', '那些'], ['juice', '', '果汁'], ['milk', '', '牛奶'], ['tea', '', '茶'], ['water', '', '水'], ['cake', '', '蛋糕'], ['ice cream', '', '冰淇淋'], ['pizza', '', '披薩'], ['rice', '', '飯'], ['want', '', '想要'], ['some', '', '一些']],
+  /* 可以換的底線字：PL 複數名詞（They're …）；LK 能接在 Do you like … 後面；SM 能接在 some 後面 */
+  PL: ['apples', 'bananas', 'oranges', 'watermelons', 'hamburgers', 'hot dogs', 'sandwiches'],
+  NC: ['juice', 'milk', 'tea', 'water', 'cake', 'ice cream', 'pizza', 'rice'],
+  /* 發音單字與韻文：口試單的兩句（課本）＋原創韻文（正式口試題目會和課本不同） */
+  phon: ['van', 'fan', 'vat', 'fat', 'vet', 'fun', 'zip', 'sip', 'Zack', 'sack', 'zit', 'sock'],
+  chants: ['There is a van. A vet is in the van. The vet has fun with a fan in the van.', 'Zack is by the sack. Zack zips the bag. Zack zips the bag by the sack.',
+    'Vic the vet has a big red van. Fan, fan, fan! Five fat cats have fun in the van.', 'Ann has a fan. The fan is in the van. A fat vet has fun in the van!',
+    'Zack will zip the sack and sip the juice. Put the sock in the sack and zip it up!', 'Zack sits by the sack and zips the bag. Sip, sip, sip the juice!']
+};
+OFIN.LK = OFIN.PL.concat(['pizza', 'cake', 'ice cream', 'rice', 'juice', 'milk', 'tea']);
+OFIN.SM = OFIN.NC.concat(OFIN.PL);
+/* 第二大題的 12 種句型：底線字只從上面合用的字裡換，兩個底線字不會一樣 */
+OFIN.sents = [
+  function () { return "What are these? They're " + rnd(OFIN.PL) + '.'; },
+  function () { return "What are those? They're " + rnd(OFIN.PL) + '.'; },
+  function () { return 'Do you like ' + rnd(OFIN.LK) + '? Yes, I do.'; },
+  function () { var f = shuffle(OFIN.LK).slice(0, 2); return 'Do you like ' + f[0] + "? No, I don't. I like " + f[1] + '.'; },
+  function () { return 'Do you want some ' + rnd(OFIN.SM) + '? Yes, I do.'; },
+  function () { var f = shuffle(OFIN.SM).slice(0, 2); return 'Do you want some ' + f[0] + "? No, I don't. I want some " + f[1] + '.'; },
+  function () { return 'Do you want some ' + rnd(OFIN.SM) + '? Yes, we do.'; },
+  function () { var f = shuffle(OFIN.SM).slice(0, 2); return 'Do you want some ' + f[0] + "? No, we don't. We want some " + f[1] + '.'; },
+  function () { return 'Here you are.'; },
+  function () { return 'How about you?'; },
+  function () { return 'Which one? This one. / That one.'; },
+  function () { return 'Me, too.'; }
+];
+var OFPART = { w: '第一大題　單字', s: '第二大題　念出句子', p: '第三大題　發音單字', c: '第三大題　發音韻文' };
+function ofinQ(part, text, zh, unit) {
+  return { t: 'oral', subj: 'eng', unit: unit, ref: '期末口試練習卷（課本 p.41–72）', kind: '期末口試・' + OFPART[part], q: '看著念出來：' + text, text: text, part: part, ico: OICO[text] || '', zh: zh || '', answer: text,
+    explain: part === 'w' ? text + ' 是「' + zh + '」。' : '慢慢念，每個字都念清楚。', pts: 1, self: true, key: 'ofin' + text, noHist: true };
+}
+function ofinWord() { var w = rnd(OFIN.words), t = w[1] && Math.random() < 0.5 ? w[1] : w[0]; return ofinQ('w', t, w[2], OFIN.words.indexOf(w) < 9 ? U_E[3] : U_E[4]); }
+/* 一張 50 題的期末口試卷：照口試單的順序（單字 → 句子 → 發音），每一大題裡隨機排；12 種句型至少各一次，所有題目都不重複 */
+function ofinSet() {
+  var nw = ri(14, 19), np = ri(8, 12), nc = ri(2, 4), ns = 50 - nw - np - nc, seen = {}, out = [];
+  function add(q) { if (seen[q.text]) return false; seen[q.text] = 1; out.push(q); return true; }
+  shuffle(OFIN.words).slice(0, nw).forEach(function (w) { var t = w[1] && Math.random() < 0.5 ? w[1] : w[0]; add(ofinQ('w', t, w[2], OFIN.words.indexOf(w) < 9 ? U_E[3] : U_E[4])); });
+  var ss = [];
+  shuffle(OFIN.sents.map(function (f, k) { return k; })).forEach(function (k) { var t = OFIN.sents[k](); seen[t] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); });
+  for (var tries = 0; ss.length < ns && tries < 500; tries++) { var k = ri(0, 7), t = OFIN.sents[k](); if (!seen[t]) { seen[t] = 1; ss.push(ofinQ('s', t, '', k < 4 ? U_E[3] : U_E[4])); } }
+  out = out.concat(shuffle(ss));
+  shuffle(OFIN.phon).slice(0, np).forEach(function (w) { add(ofinQ('p', w, '', U_E[4])); });
+  shuffle(OFIN.chants).slice(0, nc).forEach(function (c) { add(ofinQ('c', c, '', U_E[4])); });
+  return out;
+}
+/* 和其他題型混著出時，一次抽一題 */
+GEN.oralfin = function () { var r = Math.random(), q;
+  if (r < 0.35) return ofinWord();
+  if (r < 0.8) { var k = ri(0, 11); q = ofinQ('s', OFIN.sents[k](), '', k < 4 ? U_E[3] : U_E[4]); q.key = 'ofs' + k; return q; }
+  if (r < 0.95) return ofinQ('p', rnd(OFIN.phon), '', U_E[4]);
+  return ofinQ('c', rnd(OFIN.chants), '', U_E[4]); };
+function ofinOnly(keys) { return keys.length === 1 && keys[0] === 'oralfin'; }
+var ORAL_HIDE = true; /* 「口試練習」先隱藏（保留不刪除），改用「期末口試測驗」 */
 
 /* ---------- 玩遊戲：口試練習 ---------- */
 var OR = null;
@@ -8416,7 +8477,7 @@ function playBody() {
   game('quiz', '闖關問答', '開火箭一站一站答題，帶愛睡覺的咕嚕回家！答錯的題目會被吸進黑洞，最後再出一次。', qn >= 3);
   game('balloon', '氣球戳戳樂', '找出寫著正確答案的氣球，選好再按確認把它戳破！', cn >= 3);
   game('pairs', '翻牌配對', '翻兩張牌，找出一對一樣意思的。咕嚕會在旁邊幫你加油。', pn >= 4);
-  if (sel.subj === 'eng' && !isOff('oral')) game('oral', '口試練習', '看著口試單念出來，也可以模擬 40 秒口試。', oralItems(sel.unit, null).length > 0);
+  if (sel.subj === 'eng' && !isOff('oral') && !ORAL_HIDE) game('oral', '口試練習', '看著口試單念出來，也可以模擬 40 秒口試。', oralItems(sel.unit, null).length > 0);
   axFor(sel.subj, sel.unit).forEach(function (g) { list.push('<button class="gcard" data-act="mode" data-v="ax:' + g.id + '"><b>' + esc(g.name) + '</b><span>' + esc(g.desc) + '</span></button>'); });
   return unitPanel('unit', sel.unit, us, sel.subj) +
     '<section class="cpanel bare"><p class="clbl">選遊戲</p>' + (list.length ? '<div class="gcards">' + list.join('') + '</div>' : '<p class="gonote">這個範圍的題目還不夠，請先上傳練習卷。</p>') + '</section>' + GQ.gardenFloat();
