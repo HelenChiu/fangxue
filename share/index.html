@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<meta name="fx-build" content="1798695900"><script>(function(){var B="1798695900";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
+<meta name="fx-build" content="1798696000"><script>(function(){var B="1798696000";function chk(){try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="fx-build" content="(\d+)"/);if(!m||m[1]===B)return;var k="fx-rl-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);}).catch(function(){});}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk();});})();</script><meta name="robots" content="noindex, nofollow">
 </head><body><style>
 /* Layout concept: a school exercise book. Grid-paper ground, teacher's red pen for marks,
    one 米字格 tile per subject. Kid screens are big and single-task; the parent area is a quiet form. */
@@ -8508,7 +8508,7 @@ function oxTimerTap() {
 function buildOralX() { oxTimerStop(); OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); render(); fitSheets(); }
 function oralxBody() {
   if (!OX.pages) { OX.qs = ofinSet(); OX.pages = ofinPage(OX.qs); } /* 一進來就直接出一張 */
-  var out = '<section class="cpanel"><p style="margin:0;text-align:center;font-size:18px">先預讀 2 分鐘，40 秒內念完，共 ' + OX.qs.length + ' 題。</p></section>';
+  var out = '<section class="cpanel"><p style="margin:0;text-align:center;font-size:18px">先預讀 2 分鐘，40 秒內念完。</p></section>';
   if (OX.pages) {
     var dis = OX.busy ? ' disabled' : '';
     out += '<section class="cpanel"><p class="clbl">預覽（1 頁）</p><div class="row"><button class="btn primary" data-act="shpdf"' + dis + '>' + (OX.busy === 'pdf' ? '製作中…' : '下載 PDF') + '</button>' +
